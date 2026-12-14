@@ -921,7 +921,7 @@ function renderCarteiras(){
     el.className = 'mcart';
     el.innerHTML = '<div class="shine"></div><div class="topo"><img src="' + LOGO_SRC + '" alt="Viva+ Benefícios"><div class="tags">' +
       (b.id === BENEF_ID && BENEFS.length > 1 ? '<span class="uso">EM USO</span>' : '') + '<span class="tipo">' + (b.titular ? 'TITULAR' : 'DEPENDENTE') + '</span></div></div>' +
-      '<div class="nm">' + esc(b.nome) + '</div><div class="pl">Viva+ Nacional Premium' + (b.parentesco ? ' · ' + esc(b.parentesco) : '') + '</div>' +
+      '<div class="nm">' + esc(b.nome) + '</div><div class="pl">Viva+ +Odonto Premium TM TP CE' + (b.parentesco ? ' · ' + esc(b.parentesco) : '') + '</div>' +
       '<small>Carteirinha Hapvida +odonto</small>' + (b.hap ? '<div class="cod">' + esc(b.hap) + '</div>' : '<div class="pend">Em emissão</div>') +
       '<div class="ver">Abrir carteirinha ›</div>';
     el.onclick = () => verCarteirinha(b.id);
