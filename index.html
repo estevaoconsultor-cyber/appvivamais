@@ -75,6 +75,10 @@
   .greet{position:relative;margin-top:18px}
   .greet small{display:block;font-size:12px;color:rgba(255,255,255,.55)}
   .greet strong{display:block;font-family:'Poppins',sans-serif;font-size:19px;color:#fff;font-weight:600}
+  .btn-atualizar{position:absolute;top:0;right:0;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .btn-atualizar svg{display:block}
+  .btn-atualizar.girando svg{animation:viva-girar .8s linear}
+  @keyframes viva-girar{to{transform:rotate(360deg)}}
   .subhead{position:relative;margin-top:18px;display:flex;align-items:center;gap:8px}
   .subhead button{background:none;border:none;cursor:pointer;display:flex;padding:0}
   .subhead strong{font-family:'Poppins',sans-serif;font-size:19px;color:#fff;font-weight:600}
@@ -171,6 +175,12 @@
   .btn-ok{background:var(--blue);color:#fff}
   .btn-ok.red{background:#B91C1C}
   .btn-ok:disabled{opacity:.6}
+  .modal .login-aviso{font-size:12px;color:var(--ink);background:#EFF6FF;border-radius:10px;padding:10px 12px;margin-bottom:12px;line-height:1.45}
+  .modal .steps-tit{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px}
+  .modal .steps{margin:0 0 14px;padding:0;list-style:none;counter-reset:ms}
+  .modal .steps li{counter-increment:ms;position:relative;padding-left:26px;margin-bottom:8px;font-size:12px;color:var(--ink);line-height:1.4}
+  .modal .steps li:last-child{margin-bottom:0}
+  .modal .steps li::before{content:counter(ms);position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--blue);color:#fff;font-size:10px;font-weight:700;line-height:18px;text-align:center}
   textarea.mfield{resize:none;min-height:72px;line-height:1.4}
   .mlink{display:block;text-align:center;padding:11px;border-radius:12px;background:var(--blue);color:#fff;font-size:14px;font-weight:500;text-decoration:none;margin:0 0 12px}
   .row-canc{color:#B91C1C}
@@ -328,7 +338,11 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           </div>
         </div>
-        <div class="greet" id="greet"><small>Bem-vindo(a) de volta</small><strong>Estevão</strong></div>
+        <div class="greet" id="greet"><small>Bem-vindo(a) de volta</small><strong>Estevão</strong>
+          <button class="btn-atualizar" id="btnAtualizar" onclick="atualizarAgora(this)" aria-label="Atualizar página" title="Atualizar página">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          </button>
+        </div>
         <button class="quem hide" id="quem" onclick="abrirEscolha()" aria-label="Escolher o beneficiário que vai usar"><span class="ini" id="quemIni"></span><span id="quemTxt"></span><b>Trocar</b></button>
         <div class="subhead hide" id="subhead">
           <button onclick="voltarHome()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -550,7 +564,7 @@
       <p id="modalTxt"></p>
       <div class="btns">
         <button class="btn-cancel" onclick="fecharModal()">Cancelar</button>
-        <button class="btn-ok" onclick="confirmarSaida()">Continuar</button>
+        <button class="btn-ok" id="modalBtnOk" onclick="confirmarSaida()">Continuar</button>
       </div>
     </div>
   </div>
@@ -836,11 +850,32 @@ function escolherBeneficiario(id){
 
 /* ---------- subtela de cada serviço ---------- */
 // links oficiais mais usados: abrem direto, sem o aviso de "sai do app" (o cliente já conhece e usa todo dia)
-const LINKS_DIRETOS = [LINKS.maisSorrisos, LINKS.areaBenef];
+const LINKS_DIRETOS = [LINKS.maisSorrisos];
+// links que levam ao login da Hapvida: mostram o aviso de login/primeiro acesso antes de sair (pedido do Estevão em 14/12/2026)
+const LINKS_HAPVIDA_LOGIN = [LINKS.maisOdonto, LINKS.boasVindas, LINKS.areaBenef, LINKS.redeOdonto, LINKS.usoOdonto];
+// abre um link de fora do app de um jeito que não falha mesmo instalado como PWA: o clique de verdade num <a>
+// funciona em mais aparelhos do que window.open() sozinho (que falha calado em vários celulares com o app
+// instalado na tela inicial); se mesmo assim a página continuar na tela (bloqueado), garante o acesso navegando
+// a própria janela até o destino — nenhum link pode falhar (pedido do Estevão em 14/12/2026)
+function abrirLinkExterno(url){
+  try{
+    const a = document.createElement('a');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }catch(e){}
+  setTimeout(function(){
+    if(!document.hidden){
+      try{ const w = window.open(url, '_blank', 'noopener,noreferrer'); if(!w) window.location.href = url; }
+      catch(e){ window.location.href = url; }
+    }
+  }, 600);
+}
 function acaoLink(l){
   if(l.acao) return l.acao();
   if(l.tel) return (window.location.href = 'tel:' + l.tel);
-  if(LINKS_DIRETOS.indexOf(l.url) !== -1) return window.open(l.url, '_blank', 'noopener');
+  if(LINKS_DIRETOS.indexOf(l.url) !== -1) return abrirLinkExterno(l.url);
   pedirSaida(l.url, l.nome);
 }
 function cardLink(l){
@@ -1199,6 +1234,16 @@ function checarAtualizacao(){
     })
     .catch(function(){ /* sem conexão agora: tenta de novo na próxima vez que o app abrir */ });
 }
+// botão sutil no cabeçalho da tela inicial, do lado do nome: força atualizar a página na hora,
+// sem esperar o checarAtualizacao() automático (pedido do Estevão em 14/12/2026)
+function atualizarAgora(btn){
+  if(btn) btn.classList.add('girando');
+  var pasta = window.location.pathname;
+  if(!pasta.endsWith('/')) pasta += '/';
+  fetch(pasta + 'index.html?_=' + Date.now(), { cache: 'no-store' })
+    .then(function(){ window.location.replace(window.location.pathname + '?_v=' + Date.now()); })
+    .catch(function(){ window.location.reload(); });
+}
 checarAtualizacao();
 window.addEventListener('pageshow', function(e){
   // Evita o navegador "voltar" para uma versão antiga congelada da página
@@ -1243,10 +1288,30 @@ function voltarHome(){ irTab('inicio'); }
 /* ---------- link externo ---------- */
 function pedirSaida(link,nome){
   linkPendente = link;
-  document.getElementById('modalTxt').textContent = nome + ' abre em uma janela do navegador, fora do Viva+ Benefícios.';
+  const txt = document.getElementById('modalTxt');
+  const btnOk = document.getElementById('modalBtnOk');
+  // link que leva ao login da Hapvida: explica que lá é preciso usuário/senha próprios e mostra o
+  // passo a passo resumido de primeiro acesso, com o botão "Seguir" (pedido do Estevão em 14/12/2026)
+  if(LINKS_HAPVIDA_LOGIN.indexOf(link) !== -1){
+    txt.innerHTML = '<div class="login-aviso">Você vai ser redirecionado para o <b>site da Hapvida</b>. Lá é preciso entrar com <b>login e senha</b> — se já fez o primeiro acesso no app ou no site da Hapvida, é só entrar normalmente.</div>'
+      + '<div class="steps-tit">Ainda não fez o primeiro acesso? É rápido:</div>'
+      + '<ol class="steps">'
+      +   '<li>Baixe o app Hapvida (App Store ou Google Play) ou acesse hapvida.com.br</li>'
+      +   '<li>Toque em “Fazer cadastro” e informe CPF ou carteirinha, nascimento, e-mail e celular</li>'
+      +   '<li>Confirme o código que chega por e-mail e SMS</li>'
+      +   '<li>Crie sua senha — pronto, já pode entrar</li>'
+      + '</ol>';
+    if(btnOk) btnOk.textContent = 'Seguir';
+  } else {
+    txt.innerHTML = esc(nome) + ' abre em uma janela do navegador, fora do Viva+ Benefícios.';
+    if(btnOk) btnOk.textContent = 'Continuar';
+  }
   document.getElementById('modal').classList.remove('hide');
 }
-function fecharModal(){ document.getElementById('modal').classList.add('hide'); linkPendente=null; }
+function fecharModal(){
+  document.getElementById('modal').classList.add('hide'); linkPendente=null;
+  const btnOk = document.getElementById('modalBtnOk'); if(btnOk) btnOk.textContent = 'Continuar';
+}
 
 /* ---------- Perfil: Meus dados, Histórico de consultas e Central de ajuda ---------- */
 const SAC_APP = { whatsapp: '5585986597634', texto: '(85) 98659-7634', email: 'contato@vitalegestao.com.br' };   // SAC: número de Fortaleza
@@ -1289,7 +1354,7 @@ function chamarSac(){
   const prot = DADOS_APP && DADOS_APP.dados ? DADOS_APP.dados.protocolo : '';
   pedirSaida('https://wa.me/' + wa + '?text=' + encodeURIComponent('Olá! Sou cliente Viva+' + (prot ? ' (protocolo ' + prot + ')' : '') + ' e preciso de ajuda.'), 'O WhatsApp do SAC');
 }
-function confirmarSaida(){ if(linkPendente) window.open(linkPendente,'_blank','noopener'); fecharModal(); }
+function confirmarSaida(){ const l = linkPendente; fecharModal(); if(l) abrirLinkExterno(l); }
 
 /* ---------- render ---------- */
 function renderHome(){
