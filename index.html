@@ -960,7 +960,7 @@ const API_ACESSO = 'https://script.google.com/macros/s/AKfycbyi9OkzuqHJ5NsLBtOaC
 // Identificador da versão publicada deste app. Atualizar sempre que uma nova versão for publicada
 // (o checarAtualizacao() abaixo compara este valor com o version.json do servidor, que é sempre
 // buscado fresco da rede, nunca do cache do navegador).
-const VIVA_APP_BUILD = '2026121401';
+const VIVA_APP_BUILD = '2026121402';
 function api(dados){
   return fetch(API_ACESSO, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dados) })
     .then(r => r.json()).catch(() => ({ ok: false, erro: 'Sem conexão no momento. Tente novamente.' }));
@@ -1166,7 +1166,15 @@ if(sessaoApp()){ mostrarApp(); carregarDados(); } else animarLogin();
 // Assim, quando uma atualização é publicada, o próximo acesso de qualquer
 // beneficiário já mostra a versão nova automaticamente — a antiga não volta.
 function checarAtualizacao(){
-  fetch('version.json?_=' + Date.now(), { cache: 'no-store' })
+  // Monta a URL do version.json a partir da própria pasta do app (não um caminho
+  // relativo simples): quando o app está em "/app" (sem barra no final, como no
+  // link oficial vivamaisbeneficios.app.br/app), um fetch relativo ingênuo
+  // resolveria para fora da área reescrita pelo Vercel e nunca encontraria o
+  // arquivo. Isso garante que funciona tanto nesse link quanto direto no domínio
+  // do deploy (appvivamais-three.vercel.app).
+  var pasta = window.location.pathname;
+  if(!pasta.endsWith('/')) pasta += '/';
+  fetch(pasta + 'version.json?_=' + Date.now(), { cache: 'no-store' })
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(dados){
       if(!dados || !dados.build || dados.build === VIVA_APP_BUILD) return;
