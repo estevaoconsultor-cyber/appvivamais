@@ -1011,11 +1011,11 @@ function preencher(d){
     montarBeneficiarios(null);
     return;
   }
-  document.getElementById('planNome').textContent = 'Viva+ Nacional Premium';
+  document.getElementById('planNome').textContent = 'Viva+ +Odonto Premium TM TP CE';
   document.getElementById('planInfo').textContent = 'Carteirinha ' + k.numero + ' · ' + (dd.contratante || 'Pessoa física') +
     (d.cancelamento && d.cancelamento.estado === 'cancelamento_agendado' ? ' · ativo até ' + d.cancelamento.fim : '');
   document.getElementById('cartNome').textContent = nomeBonito(k.nome);
-  document.getElementById('cartPlano').textContent = k.plano.replace('Nacional Premium · ', 'Viva+ ') + (dd.contratante ? ' · ' + dd.contratante : '');
+  document.getElementById('cartPlano').textContent = k.plano.replace('+Odonto Premium TM TP CE · ', 'Viva+ ') + (dd.contratante ? ' · ' + dd.contratante : '');
   document.getElementById('cartMat').textContent = k.numero;
   document.getElementById('cartCpf').textContent = k.cpf.replace(/\*/g, '•');
   document.getElementById('cartDesde').textContent = k.desde;
