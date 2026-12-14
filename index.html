@@ -646,7 +646,8 @@ const SERVICOS = {
       '<b>Escolha o dentista</b> em "Rede Credenciada" e marque a consulta em "Marcar consultas" (ou ligue para o dentista da lista).',
       '<b>No dia da consulta,</b> leve a carteirinha (aba Carteirinhas deste app, com o código Hapvida +odonto) e um documento com foto. Menor de 18 anos sem RG: certidão de nascimento e documento do responsável.'
     ],
-    avisos:['Sem carência: vale assim que o plano estiver ativo.',
+    avisos:['Atenção: o login deste app é diferente do login do Portal do Beneficiário Hapvida. Mesmo já usando o Viva+, no primeiro acesso ao portal-beneficiario.hapvida.com.br é preciso fazer o cadastro próprio dele, com seus dados.',
+            'Sem carência: vale assim que o plano estiver ativo.',
             'Dor de dente fora de hora? Urgência 24h pelo SAC Odonto 0800 275 9092.']
   },
   descontos: {
@@ -818,9 +819,12 @@ function escolherBeneficiario(id){
 }
 
 /* ---------- subtela de cada serviço ---------- */
+// links oficiais mais usados: abrem direto, sem o aviso de "sai do app" (o cliente já conhece e usa todo dia)
+const LINKS_DIRETOS = [LINKS.maisSorrisos, LINKS.areaBenef];
 function acaoLink(l){
   if(l.acao) return l.acao();
   if(l.tel) return (window.location.href = 'tel:' + l.tel);
+  if(LINKS_DIRETOS.indexOf(l.url) !== -1) return window.open(l.url, '_blank', 'noopener');
   pedirSaida(l.url, l.nome);
 }
 function cardLink(l){
