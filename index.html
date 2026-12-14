@@ -593,7 +593,7 @@ const ico = {
 };
 
 /* =========================================================
-   PLANO VIVA+ NACIONAL PREMIUM (Hapvida +odonto · Plataforma Mais Sorrisos)
+   PLANO VIVA+ +ODONTO PREMIUM TM TP CE (Hapvida +odonto · Plataforma Mais Sorrisos)
    Menus montados com o que o plano dá direito, cada um com o link oficial.
    Fontes: apresentações Hapvida +odonto / Mais Sorrisos e a página
    hapvida.com.br/maisodonto (Serviços → Boas-vindas).
@@ -772,7 +772,7 @@ function montarBeneficiarios(d){
   if(d && d.carteirinha){
     const k = d.carteirinha, dd = d.dados || {};
     BENEFS.push({ id:'tit', titular:true, nome:nomeBonito(k.nome || d.nome), tipo:'Titular', cpf:mascara(k.cpf || dd.cpf), numero:k.numero, desde:k.desde,
-                  plano:String(k.plano || 'Nacional Premium').replace('Nacional Premium · ', 'Viva+ ') + (dd.contratante ? ' · ' + dd.contratante : ''),
+                  plano:String(k.plano || '+Odonto Premium TM TP CE').replace('+Odonto Premium TM TP CE · ', 'Viva+ ') + (dd.contratante ? ' · ' + dd.contratante : ''),
                   hap:codHap(k) || codHap(d), tele:true, odonto:!(d.plano && d.plano.odonto === false) });
     (d.dependentes || []).forEach((x, i) => BENEFS.push({ id:'dep' + i, titular:false, nome:nomeBonito(x.nome), tipo:'Dependente', parentesco:x.parentesco || '',
                   cpf:mascara(x.cpf), numero:x.numero || x.matricula || k.numero, desde:x.desde || k.desde, hap:codHap(x),
@@ -870,7 +870,7 @@ function abrirServico(chave){
 function renderGuia(){
   const g = document.getElementById('tab-guia'), b = benefAtual();
   g.innerHTML =
-    '<div class="primeiros"><b>Seu plano Viva+ Nacional Premium</b><ul>' +
+    '<div class="primeiros"><b>Seu plano Viva+ +Odonto Premium TM TP CE</b><ul>' +
       '<li>O plano fica ativo em até 48 horas depois do cadastro e do pagamento.</li>' +
       '<li>Odontologia sem carência. Telemedicina com carência de 48 horas úteis depois da adesão.</li>' +
       '<li>Você usa dois portais e o app já leva ao lugar certo: <strong style="color:#fff">Portal Mais Sorrisos</strong> (telemedicina, psicólogo, nutricionista e descontos em saúde) e <strong style="color:#fff">Portal Hapvida +odonto</strong> (dentista, Kids, TotalPass e Clube Hapvida).</li>' +
@@ -933,7 +933,7 @@ function verCarteirinha(id){
   CART_ATUAL = b;
   document.querySelector('#carteirinha .cart-tag').textContent = b.titular ? 'TITULAR' : 'DEPENDENTE';
   document.getElementById('cartNome').textContent = b.nome;
-  document.getElementById('cartPlano').textContent = b.titular ? b.plano : 'Viva+ Nacional Premium · Dependente' + (b.parentesco ? ' (' + b.parentesco + ')' : '');
+  document.getElementById('cartPlano').textContent = b.titular ? b.plano : 'Viva+ +Odonto Premium TM TP CE · Dependente' + (b.parentesco ? ' (' + b.parentesco + ')' : '');
   document.getElementById('cartMat').textContent = b.numero || '—';
   document.getElementById('cartCpf').textContent = b.cpf || '—';
   document.getElementById('cartDesde').textContent = b.desde || '—';
