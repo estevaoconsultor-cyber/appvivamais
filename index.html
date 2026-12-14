@@ -169,6 +169,78 @@
   .info-l span:last-child{color:var(--ink);font-weight:500;text-align:right;word-break:break-word}
   #infoCorpo{margin-bottom:12px}#infoCorpo:empty{display:none}
 
+  /* ---------- BENEFICIÁRIO EM USO (titular entra e escolhe quem vai usar) ---------- */
+  .quem{position:relative;margin-top:14px;display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:12px;font-family:'Inter',sans-serif;cursor:pointer}
+  .quem .ini{width:24px;height:24px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:600;font-size:11px;flex-shrink:0}
+  .quem span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .quem b{color:#9BD4FF;font-weight:600;flex-shrink:0}
+  .sheet .sub{font-size:13px;color:var(--muted);margin:-4px 0 14px;line-height:1.45}
+  .benef{width:100%;display:flex;align-items:center;gap:12px;padding:12px;background:#fff;border-radius:16px;border:1.5px solid transparent;box-shadow:0 6px 18px -10px rgba(15,23,42,.2);margin-bottom:10px;cursor:pointer;text-align:left;font-family:'Inter',sans-serif}
+  .benef.on{border-color:var(--blue)}
+  .benef .av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-family:'Poppins',sans-serif;font-weight:600;font-size:15px}
+  .benef .txt{flex:1;min-width:0}
+  .benef .txt b{display:block;font-family:'Poppins',sans-serif;font-size:14px;color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .benef .txt span{font-size:12px;color:var(--muted)}
+  .benef .ok{font-size:11px;font-weight:600;color:var(--blue);flex-shrink:0}
+
+  /* ---------- SERVIÇOS DO PLANO E GUIA ---------- */
+  .resumo{font-size:13.5px;color:#334155;line-height:1.5;background:#fff;border-radius:16px;padding:14px;box-shadow:0 6px 18px -12px rgba(15,23,42,.2);margin-bottom:18px}
+  .direito{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+  .direito.todos{background:#E8F5E0;color:#2F6B12}
+  .direito.tit{background:#EAF2FC;color:#0B63CE}
+  .passos{list-style:none;margin:0 0 14px;padding:0}
+  .passos li{counter-increment:passo;position:relative;padding:0 0 12px 36px;font-size:13.5px;color:#334155;line-height:1.45}
+  .passos{counter-reset:passo}
+  .passos li::before{content:counter(passo);position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+  .passos li b{color:var(--ink);font-weight:600}
+  .aviso{background:#FFF8E6;border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .aviso p{font-size:12.5px;color:#7A4B00;line-height:1.45;margin-bottom:6px}
+  .aviso p:last-child{margin-bottom:0}
+  .acc{background:#fff;border-radius:16px;box-shadow:0 6px 18px -12px rgba(15,23,42,.2);margin-bottom:10px;overflow:hidden}
+  .acc>button{width:100%;display:flex;align-items:center;gap:12px;padding:14px;background:none;border:none;cursor:pointer;text-align:left;font-family:'Inter',sans-serif}
+  .acc>button .ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(11,99,206,.08)}
+  .acc>button .txt{flex:1;min-width:0}
+  .acc>button .txt b{display:block;font-family:'Poppins',sans-serif;font-size:14px;color:var(--ink);font-weight:600}
+  .acc>button .txt span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  .acc .chev{transition:transform .2s}
+  .acc.aberto .chev{transform:rotate(90deg)}
+  .acc .corpo{padding:2px 14px 14px}
+  .acc .corpo .resumo{box-shadow:none;padding:0;margin-bottom:14px}
+  .btn-ir{width:100%;padding:12px;border:none;border-radius:12px;background:var(--blue);color:#fff;font-size:13.5px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer}
+  .primeiros{background:linear-gradient(135deg,#15305C 0%,var(--navy) 100%);border-radius:16px;padding:16px;margin-bottom:22px;color:#fff}
+  .primeiros b{display:block;font-family:'Poppins',sans-serif;font-size:15px;margin-bottom:10px;font-weight:600}
+  .primeiros ul{list-style:none;padding:0;margin:0}
+  .primeiros li{position:relative;padding:0 0 9px 18px;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.85)}
+  .primeiros li::before{content:'';position:absolute;left:2px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--green)}
+  .primeiros li:last-child{padding-bottom:0}
+  .tel{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:12px 14px;background:#fff;border:none;border-radius:12px;margin-bottom:8px;box-shadow:0 6px 18px -12px rgba(15,23,42,.2);text-decoration:none;color:var(--ink);font-size:13.5px;font-family:'Inter',sans-serif;text-align:left;cursor:pointer}
+  .tel div{min-width:0}
+  .tel div span{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+  .tel>b{color:var(--blue);font-weight:600;white-space:nowrap;flex-shrink:0}
+  .hapclube{width:100%;display:flex;align-items:center;gap:12px;padding:14px;border:none;border-radius:16px;margin-bottom:16px;background:linear-gradient(135deg,var(--blue) 0%,#0F172A 130%);color:#fff;text-align:left;cursor:pointer;font-family:'Inter',sans-serif;box-shadow:0 10px 22px -12px rgba(15,23,42,.4)}
+  .hapclube b{display:block;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600}
+  .hapclube span{display:block;font-size:12px;color:rgba(255,255,255,.78);margin-top:3px;line-height:1.35}
+
+  /* ---------- ABA CARTEIRINHAS ---------- */
+  .mcart{position:relative;display:block;width:100%;border:none;border-radius:18px;padding:16px 18px;margin-bottom:12px;background:linear-gradient(150deg,#15305C 0%,#0F172A 65%,#0B1220 100%);color:#fff;text-align:left;cursor:pointer;overflow:hidden;box-shadow:0 14px 26px -16px rgba(15,23,42,.7);font-family:'Inter',sans-serif}
+  .mcart .shine{position:absolute;top:-60px;right:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,#6CBF3A 0%,rgba(108,191,58,0) 70%);opacity:.45}
+  .mcart .topo{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+  .mcart .topo img{height:20px;width:auto;object-fit:contain}
+  .mcart .tags{display:flex;gap:6px}
+  .mcart .tipo{font-size:9px;letter-spacing:.12em;font-weight:600;color:#9BD4FF;border:1px solid rgba(155,212,255,.4);border-radius:999px;padding:3px 8px}
+  .mcart .uso{font-size:9px;letter-spacing:.08em;font-weight:700;color:#0F172A;background:#5FE0A0;border-radius:999px;padding:3px 8px}
+  .mcart .nm{position:relative;font-family:'Poppins',sans-serif;font-size:16px;font-weight:600;line-height:1.25}
+  .mcart .pl{position:relative;font-size:11.5px;color:#8FB4E8;margin-top:2px}
+  .mcart small{position:relative;display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:12px;margin-bottom:3px}
+  .mcart .cod{position:relative;font-size:15px;font-weight:600;letter-spacing:.06em}
+  .mcart .pend{position:relative;font-size:12.5px;color:#FCD34D;font-weight:500}
+  .mcart .ver{position:relative;font-size:12px;color:#9BD4FF;margin-top:12px;font-weight:500}
+  .cart-hap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+  .cart-hap small{display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:3px}
+  .cart-hap b{font-size:15px;color:#fff;font-weight:600;letter-spacing:.05em;word-break:break-all}
+  .cart-hap b.pend{font-size:12.5px;color:#FCD34D;letter-spacing:0;font-weight:500}
+  .cart-hap button{flex-shrink:0;padding:7px 11px;border-radius:10px;border:none;background:rgba(255,255,255,.16);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif}
+
   /* ---------- Tela cheia no celular: sem moldura e sem a página "andar" ---------- */
   html,body{overscroll-behavior:none}
   .hero{height:auto;flex:1 1 47%;min-height:120px}
@@ -241,6 +313,7 @@
           </div>
         </div>
         <div class="greet" id="greet"><small>Bem-vindo(a) de volta</small><strong>Estevão</strong></div>
+        <button class="quem hide" id="quem" onclick="abrirEscolha()" aria-label="Escolher o beneficiário que vai usar"><span class="ini" id="quemIni"></span><span id="quemTxt"></span><b>Trocar</b></button>
         <div class="subhead hide" id="subhead">
           <button onclick="voltarHome()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
           <strong id="subheadTitle">Saúde e bem-estar</strong>
@@ -260,12 +333,18 @@
 
       <!-- SUBTELA SAÚDE -->
       <div class="body hide" id="tab-saude">
-        <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Selecione o benefício que você quer usar:</p>
+        <div id="saudeTopo"></div>
+        <p class="eyebrow" id="saudeEyebrow">Acesse</p>
         <div id="saudeList"></div>
+        <div id="saudePassos"></div>
       </div>
 
       <!-- CLUBE -->
       <div class="body hide" id="tab-clube">
+        <button class="hapclube" onclick="pedirSaida(LINKS.clubeHap,'O Clube de Vantagens Hapvida')">
+          <div style="flex:1"><b>Clube de Vantagens Hapvida</b><span>Centenas de descontos em moda, viagens, pet shop, farmácias e mais. Exclusivo para beneficiários Hapvida +odonto.</span></div>
+          <span style="font-size:18px">↗</span>
+        </button>
         <div class="search">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
           <input id="busca" placeholder="Buscar parceiro" oninput="renderClube()">
@@ -276,6 +355,16 @@
           Descontos atualizados hoje às 08:00
         </div>
         <div id="listaClube"></div>
+      </div>
+
+      <!-- GUIA (explicativo: o que o plano dá direito e o passo a passo de cada serviço) -->
+      <div class="body hide" id="tab-guia"></div>
+
+      <!-- CARTEIRINHAS (titular e todos os dependentes) -->
+      <div class="body hide" id="tab-carteiras">
+        <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Carteirinhas do titular e dos dependentes. Toque para abrir e apresentar na rede.</p>
+        <div id="listaCarteiras"></div>
+        <p class="cart-aviso" style="color:var(--muted);font-size:11.5px;margin-top:4px">Na rede credenciada, apresente a carteirinha junto com um documento com foto. Menores de 18 anos sem RG: certidão de nascimento e documento do responsável.</p>
       </div>
 
       <!-- PERFIL -->
@@ -297,6 +386,12 @@
     <div class="nav">
       <button id="nav-inicio" class="on" onclick="irTab('inicio')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Início
+      </button>
+      <button id="nav-guia" onclick="irTab('guia')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Guia
+      </button>
+      <button id="nav-carteiras" onclick="irTab('carteiras')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M13 10h5M13 14h4"/></svg>Carteirinhas
       </button>
       <button id="nav-clube" onclick="irTab('clube')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8s-3-5-6-3 2 3 6 3zM12 8s3-5 6-3-2 3-6 3z"/></svg>Clube
@@ -324,6 +419,19 @@
   </div>
 
 
+  <!-- ESCOLHER O BENEFICIÁRIO QUE VAI USAR (titular com dependentes) -->
+  <div class="overlay hide" id="escolha" onclick="if(event.target===this)fecharEscolha()">
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet-top">
+        <h3>Escolher beneficiário que irá usar</h3>
+        <button class="x" onclick="fecharEscolha()">×</button>
+      </div>
+      <p class="sub">Você entrou com o CPF e a senha do titular. Escolha quem vai usar o app agora: os serviços e a carteirinha mudam para essa pessoa.</p>
+      <div id="listaEscolha"></div>
+    </div>
+  </div>
+
   <!-- CARTEIRINHA DIGITAL -->
   <div class="card-overlay hide" id="carteirinha" onclick="if(event.target===this)fecharCarteirinha()">
     <div style="width:100%">
@@ -343,6 +451,10 @@
           <div class="cart-grid" style="margin-top:12px">
             <div class="cart-item"><small>Início de vigência</small><b id="cartDesde">01/03/2026</b></div>
             <div class="cart-item"><small>Situação</small><b style="color:#5FE0A0">Ativo</b></div>
+          </div>
+          <div class="cart-hap">
+            <div style="min-width:0"><small>Carteirinha Hapvida +odonto</small><b id="cartHap" class="pend">Em emissão</b></div>
+            <button id="cartCopiar" class="hide" onclick="copiarCodigo()">Copiar</button>
           </div>
         </div>
         <div class="cart-foot">
@@ -464,22 +576,351 @@ const ico = {
   smile:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6CBF3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg>'
 };
 
+/* =========================================================
+   PLANO VIVA+ NACIONAL PREMIUM (Hapvida +odonto · Plataforma Mais Sorrisos)
+   Menus montados com o que o plano dá direito, cada um com o link oficial.
+   Fontes: apresentações Hapvida +odonto / Mais Sorrisos e a página
+   hapvida.com.br/maisodonto (Serviços → Boas-vindas).
+   ========================================================= */
+const LINKS = {
+  maisSorrisos:  'https://maissorrisos.portaldebeneficios.com.br/',              // telemedicina, consultas/exames e medicamentos
+  maisOdonto:    'https://www.hapvida.com.br/maisodonto',                          // portal Hapvida +odonto
+  boasVindas:    'https://www2.hapvida.com.br/maisodonto/boas-vindas',             // menu Serviços → Boas-vindas
+  areaBenef:     'https://portal-beneficiario.hapvida.com.br/',                    // área logada: primeiro acesso, marcar consulta
+  redeOdonto:    'https://www.hapvida.com.br/pls/podontow/webdentalredecredenciada.selecionaRede?pOrgAmb=2',
+  usoOdonto:     'https://www.hapvida.com.br/pls/podontow/webNewDentalCliente.pr_login_cliente_opmenu?pOrgAmb=2&pOpMenu=6',
+  appHapIos:     'https://apps.apple.com/br/app/haplicativo/id1550782810',
+  appHapAndroid: 'https://play.google.com/store/apps/details?id=br.com.hapvida.hapvida&hl=pt_BR',
+  kiddleIos:     'https://apps.apple.com/br/app/kiddle-pass/id1470165981',
+  kiddleAndroid: 'https://play.google.com/store/apps/details?id=br.com.kiddlepass.newapp&hl=pt_BR',
+  kiddleSite:    'https://www.kiddlepass.com/',
+  totalpass:     'https://totalpass.com/br/colaboradores/',
+  clubeHap:      'https://clube.hapvidandi.com.br/'
+};
+
+Object.assign(ico, {
+  phone:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B63CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+  down:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B63CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>',
+  ext:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B63CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14L21 3"/></svg>',
+  chat:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6CBF3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>',
+  book:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B63CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>',
+  run:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6CBF3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M4 22l4-7 3 2 2-5 4 3 3-1"/><path d="M9 10l3-3 3 2"/></svg>'
+});
+
+/* Serviços do plano. direito: 'todos' (titular e dependentes) ou 'titular' (só o titular). */
+const SERVICOS = {
+  tele: {
+    nome:'Telemedicina 24h', desc:'Médico por vídeo, psicólogo e nutricionista', icon:ico.stetho, direito:'todos', usa:'tele',
+    resumo:'Consulta por vídeo 24 horas, 7 dias por semana: começa pela triagem e segue com clínico geral ou pediatra; se precisar, você é encaminhado ao especialista. Inclui psicólogo 1 vez por semana e nutricionista 1 vez por mês. Sem limite de uso e sem coparticipação. Carência de 48 horas úteis depois da adesão.',
+    links:[
+      {nome:'Entrar na telemedicina', desc:'Portal Mais Sorrisos', icon:ico.stetho, url:LINKS.maisSorrisos},
+      {nome:'Psicólogo e nutricionista', desc:'Agende pelo Portal Mais Sorrisos', icon:ico.brain, url:LINKS.maisSorrisos},
+      {nome:'Serviços Hapvida +odonto', desc:'hapvida.com.br/maisodonto → Serviços → Boas-vindas', icon:ico.ext, url:LINKS.boasVindas},
+      {nome:'SAC Telemedicina', desc:'0800 018 0032', icon:ico.phone, tel:'08000180032'}
+    ],
+    passos:[
+      '<b>Entre no portal.</b> Toque em "Entrar na telemedicina" acima (vai direto para maissorrisos.portaldebeneficios.com.br). Pelo site: hapvida.com.br/maisodonto, menu Serviços, opção Boas-vindas.',
+      '<b>Ache o serviço.</b> Pelo site Hapvida, role até "Serviços adicionais" e toque em "Acessar" no card Telemedicina.',
+      '<b>Crie a conta (só no primeiro acesso).</b> Cadastre-se no Portal Mais Sorrisos com nome, CPF, e-mail e senha de quem vai ser atendido.',
+      '<b>Escolha o serviço:</b> Telemedicina, Consultas e exames ou Desconto em medicamentos.',
+      '<b>Seja atendido.</b> Aceite o uso da câmera e do microfone e entre na sala. O atendimento começa pela triagem.'
+    ],
+    avisos:['Emergência (dor no peito, falta de ar, sangramento): ligue 192 (SAMU) ou vá ao pronto-socorro. A telemedicina é para casos sem urgência.',
+            'Receita e atestado digitais quando o médico indicar.']
+  },
+  odonto: {
+    nome:'Odontologia', desc:'Dentista sem carência na rede Hapvida +odonto', icon:ico.tooth, direito:'todos', usa:'odonto',
+    resumo:'Plano odontológico Hapvida +odonto, sem carência, com rede credenciada em todo o Brasil: urgência e emergência 24h, consultas, radiografias, limpeza e flúor, restaurações, canal, gengiva, odontopediatria, próteses do Rol da ANS e extrações (inclusive siso). Não cobre aparelho ortodôntico, implante nem clareamento.',
+    links:[
+      {nome:'Área do beneficiário', desc:'Primeiro acesso e marcar consulta', icon:ico.tooth, url:LINKS.areaBenef},
+      {nome:'Rede credenciada', desc:'Encontre o dentista na sua cidade', icon:ico.pin, url:LINKS.redeOdonto},
+      {nome:'Portal Hapvida +odonto', desc:'hapvida.com.br/maisodonto', icon:ico.ext, url:LINKS.maisOdonto},
+      {nome:'Histórico de uso do plano', desc:'Dados cadastrais e utilização (PIN-SS)', icon:ico.ext, url:LINKS.usoOdonto},
+      {nome:'App Hapvida para iPhone', desc:'Rede, consultas e canais de atendimento', icon:ico.down, url:LINKS.appHapIos},
+      {nome:'App Hapvida para Android', desc:'Rede, consultas e canais de atendimento', icon:ico.down, url:LINKS.appHapAndroid},
+      {nome:'SAC Odonto 24h', desc:'0800 275 9092', icon:ico.phone, tel:'08002759092'}
+    ],
+    passos:[
+      '<b>Entre na área do beneficiário</b> (portal-beneficiario.hapvida.com.br), pelo botão acima ou pelo app Hapvida.',
+      '<b>Primeiro acesso:</b> toque em "Fazer cadastro" e crie o seu login e senha. Nas próximas vezes é só entrar.',
+      '<b>Escolha o dentista</b> em "Rede Credenciada" e marque a consulta em "Marcar consultas" (ou ligue para o dentista da lista).',
+      '<b>No dia da consulta,</b> leve a carteirinha (aba Carteirinhas deste app, com o código Hapvida +odonto) e um documento com foto. Menor de 18 anos sem RG: certidão de nascimento e documento do responsável.'
+    ],
+    avisos:['Sem carência: vale assim que o plano estiver ativo.',
+            'Dor de dente fora de hora? Urgência 24h pelo SAC Odonto 0800 275 9092.']
+  },
+  descontos: {
+    nome:'Descontos em saúde', desc:'Consultas, exames, vacinas e remédios', icon:ico.pill, direito:'todos', usa:'tele',
+    resumo:'Até 80% de desconto em consultas presenciais (várias especialidades), exames (de análises clínicas a exames de imagem) e vacinas (gripe, dengue, tétano, febre amarela e outras) em clínicas parceiras de todo o Brasil. Nos medicamentos, de 10% a 80% sobre o preço máximo ao consumidor nas farmácias conveniadas.',
+    links:[
+      {nome:'Consultas e exames com desconto', desc:'Portal Mais Sorrisos', icon:ico.pin, url:LINKS.maisSorrisos},
+      {nome:'Ativar desconto em medicamentos', desc:'Portal Mais Sorrisos', icon:ico.pill, url:LINKS.maisSorrisos}
+    ],
+    passos:[
+      '<b>Entre no Portal Mais Sorrisos</strong> com a mesma conta da telemedicina (se ainda não tem, crie com nome, CPF, e-mail e senha).',
+      '<b>Consultas, exames e vacinas:</b> escolha "Consultas e exames" para ver a rede parceira e os valores com desconto.',
+      '<b>Medicamentos:</b> escolha "Desconto em medicamentos" e ative o benefício antes do primeiro uso.',
+      '<b>Na farmácia,</b> mostre a carteirinha digital ou um documento com foto e o CPF e peça ao balconista para usar o autorizador ePharma.'
+    ],
+    avisos:['O desconto em medicamentos só funciona depois de ativado no portal.',
+            'O percentual de desconto varia de produto para produto.']
+  },
+  kids: {
+    nome:'Programa Kids', desc:'Aulas ao vivo para crianças de 3 a 12 anos', icon:ico.smile, direito:'todos', usa:'odonto',
+    resumo:'Plataforma Kiddle Pass: até 3 crianças (3 a 12 anos) na mesma assinatura, com aulas ao vivo e gravadas de desenvolvimento motor (ballet, yoga, ritmos), cognitivo (programação, Minecraft, Roblox), socioemocional (teatro, artes, culinária) e linguístico (inglês, música, Libras), livros interativos e vídeos. Sem publicidade.',
+    links:[
+      {nome:'Baixar Kiddle Pass para iPhone', desc:'App Store', icon:ico.down, url:LINKS.kiddleIos},
+      {nome:'Baixar Kiddle Pass para Android', desc:'Google Play', icon:ico.down, url:LINKS.kiddleAndroid},
+      {nome:'Site Kiddle Pass', desc:'www.kiddlepass.com', icon:ico.ext, url:LINKS.kiddleSite},
+      {nome:'Serviços Hapvida +odonto', desc:'Card "Educação estendida" em Boas-vindas', icon:ico.ext, url:LINKS.boasVindas},
+      {nome:'Atendimento Kiddle Pass', desc:'(11) 93337-5015', icon:ico.phone, tel:'11933375015'}
+    ],
+    passos:[
+      '<b>Abra os serviços:</b> hapvida.com.br/maisodonto, menu Serviços, Boas-vindas, card "Educação estendida" (ou use os botões acima).',
+      '<b>Baixe o app Kiddle Pass</b> no celular do pai, da mãe ou do responsável.',
+      '<b>Crie a conta do responsável</b> e cadastre até 3 crianças de 3 a 12 anos.',
+      '<b>Escolha as aulas e agende.</b> O responsável acompanha tudo pela agenda do adulto.'
+    ],
+    avisos:['As aulas têm professor e verificação de idade na turma.']
+  },
+  totalpass: {
+    nome:'TotalPass · Bem-estar', desc:'Treino, nutrição, terapia e meditação', icon:ico.run, direito:'titular', usa:'odonto',
+    resumo:'Plano de entrada gratuito da TotalPass (TP Free), exclusivo do titular: aplicativos parceiros com aulas de treino on-line, plano alimentar personalizado, terapia on-line, meditação guiada e atenção plena. Não inclui academias nem estúdios.',
+    links:[
+      {nome:'Ativar TotalPass', desc:'totalpass.com/br/colaboradores', icon:ico.run, url:LINKS.totalpass},
+      {nome:'Serviços Hapvida +odonto', desc:'Card TotalPass em Boas-vindas', icon:ico.ext, url:LINKS.boasVindas}
+    ],
+    passos:[
+      '<b>Acesse a TotalPass</b> pelo botão acima (totalpass.com/br/colaboradores). Ela também está em hapvida.com.br/maisodonto, menu Serviços, Boas-vindas.',
+      '<b>Faça o cadastro do titular</b> e escolha o plano TP Free, que não tem custo.',
+      '<b>Baixe o app TotalPass</b> e abra os aplicativos parceiros que já vêm no plano.'
+    ],
+    avisos:['Benefício exclusivo do titular.']
+  },
+  funeral: {
+    nome:'Assistência Funeral', desc:'Até R$ 5.000 para o titular, em todo o Brasil', icon:ico.shield, direito:'titular', usa:'odonto',
+    resumo:'Organização completa do funeral do titular (18 a 75 anos na contratação), com cobertura de até R$ 5.000 por evento, em todo o Brasil e sem a família precisar adiantar dinheiro: taxas e documentação, preparo do corpo, urna, sala de velório, sepultamento (sepultura por até 3 anos) ou cremação quando disponível, traslado dentro do Brasil, carro funerário até 250 km e ornamentação.',
+    links:[
+      {nome:'Falar com a Viva+', desc:'WhatsApp (85) 98659-7634', icon:ico.chat, acao:() => chamarSac()},
+      {nome:'Central Hapvida · capitais', desc:'4002 2722', icon:ico.phone, tel:'40022722'},
+      {nome:'Central Hapvida · demais cidades', desc:'0300 313 9094', icon:ico.phone, tel:'03003139094'}
+    ],
+    passos:[
+      '<b>A família liga para a central de atendimento</b> e informa o falecimento do titular.',
+      '<b>Um atendente orienta o passo a passo</b> e coordena todo o serviço.',
+      '<b>A rede credenciada executa o serviço,</b> sem a família precisar adiantar dinheiro.'
+    ],
+    avisos:['Carências: 24 horas para morte acidental, 180 dias para morte por qualquer causa e 24 meses para suicídio.',
+            'Vale só para o titular.']
+  }
+};
+
 const HOME = [
-  {nome:"Telemedicina",desc:"Consulta médica online agora",icon:ico.saude,acao:"saude"},
-  {nome:"Convênio com Farmácias",desc:"Descontos em rede credenciada",icon:ico.tag,acao:"categoria",categoria:"Farmácia"},
-  {nome:"Clube de Benefícios",desc:"Descontos em parceiros todo dia",icon:ico.gift,acao:"tab",tab:"clube"},
-  {nome:"NR-1 & Compliance",desc:"Painel da sua empresa",icon:ico.shield,acao:"externo",link:"https://example.com/compliance"}
+  {nome:"Telemedicina 24h",desc:"Médico por vídeo, psicólogo e nutricionista",icon:ico.saude,acao:"servico",servico:"tele"},
+  {nome:"Odontologia",desc:"Dentista sem carência na rede Hapvida +odonto",icon:ico.tooth,acao:"servico",servico:"odonto"},
+  {nome:"Descontos em saúde",desc:"Consultas, exames, vacinas e remédios",icon:ico.tag,acao:"servico",servico:"descontos"},
+  {nome:"Programa Kids",desc:"Aulas ao vivo para crianças de 3 a 12 anos",icon:ico.smile,acao:"servico",servico:"kids"},
+  {nome:"TotalPass · Bem-estar",desc:"Treino, nutrição, terapia e meditação",icon:ico.run,acao:"servico",servico:"totalpass"},
+  {nome:"Clube de Vantagens",desc:"Descontos em parceiros todo dia",icon:ico.gift,acao:"tab",tab:"clube"},
+  {nome:"Assistência Funeral",desc:"Até R$ 5.000 para o titular",icon:ico.shield,acao:"servico",servico:"funeral"},
+  {nome:"Como usar o meu plano",desc:"Resumo e passo a passo de cada serviço",icon:ico.book,acao:"tab",tab:"guia"}
 ];
-const SAUDE = [
-  {nome:"Telemedicina",desc:"Médico 24h, sem limite de uso",icon:ico.stetho,link:"https://example.com/telemedicina"},
-  {nome:"Consulta Presencial",desc:"Unidades com até 80% de desconto",icon:ico.pin,link:"https://example.com/presencial"},
-  {nome:"Odontologia",desc:"Dentista na rede nacional, sem carência",icon:ico.tooth,link:"https://example.com/odontologia"},
-  {nome:"Saúde Mental",desc:"Psicólogo e nutricionista online",icon:ico.brain,link:"https://example.com/saudemental"},
-  {nome:"Medicamentos",desc:"De 10% a 80% de desconto em farmácias",icon:ico.pill,link:"https://example.com/medicamentos"},
-  {nome:"Bem-estar",desc:"Treino, nutrição, terapia online e meditação",icon:ico.heart,link:"https://example.com/bemestar"},
-  {nome:"Kids",desc:"Atividades para crianças de 3 a 12 anos",icon:ico.smile,link:"https://example.com/kids"},
-  {nome:"Assistência Funeral",desc:"Cobertura de até R$ 5.000 para o titular",icon:ico.shield,link:"https://example.com/assistenciafuneral"}
+
+const TELEFONES = [
+  {nome:'SAC Viva+ (WhatsApp)', desc:'Plano, carteirinha e pagamentos', num:'(85) 98659-7634', wa:true},
+  {nome:'SAC Odonto 24h', desc:'Hapvida +odonto, todos os dias', num:'0800 275 9092', tel:'08002759092'},
+  {nome:'SAC Telemedicina', desc:'Portal Mais Sorrisos', num:'0800 018 0032', tel:'08000180032'},
+  {nome:'Central Hapvida', desc:'Capitais', num:'4002 2722', tel:'40022722'},
+  {nome:'Central Hapvida', desc:'Demais cidades', num:'0300 313 9094', tel:'03003139094'},
+  {nome:'Kiddle Pass', desc:'Programa Kids', num:'(11) 93337-5015', tel:'11933375015'},
+  {nome:'Emergência', desc:'SAMU', num:'192', tel:'192'}
 ];
+
+/* ---------- beneficiários do titular (titular entra com CPF e senha e escolhe quem vai usar) ---------- */
+let BENEFS = [];          // [titular, ...dependentes]
+let BENEF_ID = null;      // quem está usando agora
+let escolhaFeita = false; // pergunta de novo a cada vez que o app é aberto ou alguém entra
+let CART_ATUAL = null;    // carteirinha aberta na tela cheia
+function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+function mascara(c){ return String(c || '').replace(/\*/g, '•'); }
+// código da carteirinha Hapvida +odonto, como vier do cadastro (titular e cada dependente)
+function codHap(o){
+  o = o || {};
+  return String(o.codigoHapvida || o.carteiraHapvida || o.carteirinhaHapvida || o.codHapvida || o.hapvida || o.codigo_hapvida || o.carteira_hapvida || '').trim();
+}
+function montarBeneficiarios(d){
+  BENEFS = [];
+  if(d && d.carteirinha){
+    const k = d.carteirinha, dd = d.dados || {};
+    BENEFS.push({ id:'tit', titular:true, nome:nomeBonito(k.nome || d.nome), tipo:'Titular', cpf:mascara(k.cpf || dd.cpf), numero:k.numero, desde:k.desde,
+                  plano:String(k.plano || 'Nacional Premium').replace('Nacional Premium · ', 'Viva+ ') + (dd.contratante ? ' · ' + dd.contratante : ''),
+                  hap:codHap(k) || codHap(d), tele:true, odonto:!(d.plano && d.plano.odonto === false) });
+    (d.dependentes || []).forEach((x, i) => BENEFS.push({ id:'dep' + i, titular:false, nome:nomeBonito(x.nome), tipo:'Dependente', parentesco:x.parentesco || '',
+                  cpf:mascara(x.cpf), numero:x.numero || x.matricula || k.numero, desde:x.desde || k.desde, hap:codHap(x),
+                  tele:x.tele !== false, odonto:x.odonto !== false && !(d.plano && d.plano.odonto === false) }));
+  }
+  let salvo = null; try { salvo = localStorage.getItem('vivaAppBenef'); } catch(e){}
+  BENEF_ID = BENEFS.some(b => b.id === salvo) ? salvo : (BENEFS[0] ? BENEFS[0].id : null);
+  aplicarBeneficiario();
+}
+function benefAtual(){ return BENEFS.find(b => b.id === BENEF_ID) || BENEFS[0] || null; }
+function temDireito(chave){
+  const s = SERVICOS[chave], b = benefAtual();
+  if(!s || !b) return true;                         // sem cadastro carregado: mostra tudo
+  if(s.direito === 'titular' && !b.titular) return false;
+  if(s.usa === 'tele' && !b.tele) return false;
+  if(s.usa === 'odonto' && !b.odonto) return false;
+  return true;
+}
+function aplicarBeneficiario(){
+  const b = benefAtual(), pill = document.getElementById('quem');
+  if(b) document.querySelector('#greet strong').textContent = b.nome.split(' ')[0];
+  if(b && BENEFS.length > 1){
+    document.getElementById('quemIni').textContent = b.nome.charAt(0);
+    document.getElementById('quemTxt').textContent = 'Usando: ' + b.nome.split(' ')[0] + (b.titular ? ' (titular)' : ' (dependente)');
+    pill.classList.remove('hide');
+  } else pill.classList.add('hide');
+  renderHome();
+  if(!document.getElementById('tab-carteiras').classList.contains('hide')) renderCarteiras();
+  if(!document.getElementById('tab-guia').classList.contains('hide')) renderGuia();
+}
+function pedirEscolhaSePrecisar(){ if(BENEFS.length > 1 && !escolhaFeita) abrirEscolha(); }
+function abrirEscolha(){
+  const wrap = document.getElementById('listaEscolha'); wrap.innerHTML = '';
+  const cores = ['#0B63CE','#00B8C9','#6CBF3A','#15305C','#0B63CE'];
+  BENEFS.forEach((b, i) => {
+    const el = document.createElement('button');
+    el.className = 'benef' + (b.id === BENEF_ID ? ' on' : '');
+    el.innerHTML = '<div class="av" style="background:' + cores[i % cores.length] + '">' + esc(b.nome.charAt(0)) + '</div>' +
+      '<div class="txt"><b>' + esc(b.nome) + '</b><span>' + esc(b.titular ? 'Titular' : 'Dependente' + (b.parentesco ? ' · ' + b.parentesco : '')) + '</span></div>' +
+      (b.id === BENEF_ID ? '<span class="ok">Em uso</span>' : '<span class="chev">›</span>');
+    el.onclick = () => escolherBeneficiario(b.id);
+    wrap.appendChild(el);
+  });
+  document.getElementById('escolha').classList.remove('hide');
+}
+function fecharEscolha(){ escolhaFeita = true; document.getElementById('escolha').classList.add('hide'); }
+function escolherBeneficiario(id){
+  BENEF_ID = id; try { localStorage.setItem('vivaAppBenef', id); } catch(e){}
+  fecharEscolha();
+  const subtela = !document.getElementById('tab-saude').classList.contains('hide');
+  aplicarBeneficiario();
+  if(subtela) irTab('inicio');
+}
+
+/* ---------- subtela de cada serviço ---------- */
+function acaoLink(l){
+  if(l.acao) return l.acao();
+  if(l.tel) return (window.location.href = 'tel:' + l.tel);
+  pedirSaida(l.url, l.nome);
+}
+function cardLink(l){
+  const b = document.createElement('button');
+  b.className = 'card';
+  b.innerHTML = '<div class="ico" style="background:rgba(11,99,206,.08)">' + l.icon + '</div>' +
+    '<div class="txt"><b>' + esc(l.nome) + '</b><span>' + esc(l.desc) + '</span></div><span class="chev">›</span>';
+  b.onclick = () => acaoLink(l);
+  return b;
+}
+function htmlPassos(s){
+  return '<p class="eyebrow" style="margin-top:18px">Passo a passo</p><ol class="passos">' + s.passos.map(p => '<li>' + p + '</li>').join('') + '</ol>' +
+    (s.avisos && s.avisos.length ? '<div class="aviso">' + s.avisos.map(a => '<p>' + esc(a) + '</p>').join('') + '</div>' : '');
+}
+function seloDireito(s){ return s.direito === 'titular' ? '<span class="direito tit">Só o titular</span>' : '<span class="direito todos">Titular e dependentes</span>'; }
+function abrirServico(chave){
+  const s = SERVICOS[chave]; if(!s) return;
+  document.getElementById('subheadTitle').textContent = s.nome;
+  document.getElementById('saudeTopo').innerHTML = '<div class="resumo">' + seloDireito(s) + '<div>' + esc(s.resumo) + '</div></div>';
+  const wrap = document.getElementById('saudeList'); wrap.innerHTML = '';
+  s.links.forEach(l => wrap.appendChild(cardLink(l)));
+  document.getElementById('saudePassos').innerHTML = htmlPassos(s);
+  mostrarSubtela();
+}
+
+/* ---------- aba Guia: o que o plano dá direito e como acessar cada serviço ---------- */
+function renderGuia(){
+  const g = document.getElementById('tab-guia'), b = benefAtual();
+  g.innerHTML =
+    '<div class="primeiros"><b>Seu plano Viva+ Nacional Premium</b><ul>' +
+      '<li>O plano fica ativo em até 48 horas depois do cadastro e do pagamento.</li>' +
+      '<li>Odontologia sem carência. Telemedicina com carência de 48 horas úteis depois da adesão.</li>' +
+      '<li>Você usa dois portais e o app já leva ao lugar certo: <strong style="color:#fff">Portal Mais Sorrisos</strong> (telemedicina, psicólogo, nutricionista e descontos em saúde) e <strong style="color:#fff">Portal Hapvida +odonto</strong> (dentista, Kids, TotalPass e Clube Hapvida).</li>' +
+      '<li>Na aba Carteirinhas ficam as carteirinhas do titular e de todos os dependentes, com o código Hapvida +odonto.</li>' +
+      '<li>Tem dependentes? Entre com o CPF e a senha do titular e escolha no topo do app quem vai usar.</li>' +
+      '<li>Emergência: ligue 192 (SAMU) ou vá ao pronto-socorro.</li>' +
+    '</ul></div>' +
+    '<p class="eyebrow">O que o plano dá direito e como usar</p><div id="guiaLista"></div>' +
+    '<p class="eyebrow" style="margin-top:22px">Telefones úteis</p><div id="guiaTel"></div>';
+  const lista = document.getElementById('guiaLista');
+  Object.keys(SERVICOS).forEach(chave => {
+    const s = SERVICOS[chave], acc = document.createElement('div');
+    acc.className = 'acc';
+    acc.innerHTML = '<button type="button"><div class="ico">' + s.icon + '</div><div class="txt"><b>' + esc(s.nome) + '</b><span>' +
+      (s.direito === 'titular' ? 'Só o titular' : 'Titular e dependentes') + '</span></div><span class="chev">›</span></button>' +
+      '<div class="corpo hide"><div class="resumo">' + esc(s.resumo) + '</div>' + htmlPassos(s).replace('margin-top:18px', 'margin-top:0') + '</div>';
+    const corpo = acc.querySelector('.corpo');
+    acc.querySelector('button').onclick = () => { acc.classList.toggle('aberto'); corpo.classList.toggle('hide'); };
+    if(!b || temDireito(chave)){
+      const ir = document.createElement('button'); ir.className = 'btn-ir'; ir.textContent = 'Abrir ' + s.nome;
+      ir.onclick = () => abrirServico(chave); corpo.appendChild(ir);
+    } else {
+      const p = document.createElement('p'); p.className = 'mmsg'; p.style.color = 'var(--muted)';
+      p.textContent = 'Este benefício não está disponível para ' + b.nome.split(' ')[0] + '.'; corpo.appendChild(p);
+    }
+    lista.appendChild(acc);
+  });
+  const tel = document.getElementById('guiaTel');
+  TELEFONES.forEach(t => {
+    const a = document.createElement(t.wa ? 'button' : 'a');
+    a.className = 'tel';
+    if(t.wa) a.onclick = chamarSac; else a.href = 'tel:' + t.tel;
+    a.innerHTML = '<div><div>' + esc(t.nome) + '</div><span>' + esc(t.desc) + '</span></div><b>' + esc(t.num) + '</b>';
+    tel.appendChild(a);
+  });
+}
+
+/* ---------- aba Carteirinhas: titular e todos os dependentes ---------- */
+function renderCarteiras(){
+  const wrap = document.getElementById('listaCarteiras'); wrap.innerHTML = '';
+  if(CANC && (CANC.estado === 'desistiu' || CANC.estado === 'cancelado')){
+    wrap.innerHTML = '<p class="empty">Plano cancelado. Veja a situação em Perfil.</p>'; return;
+  }
+  if(!BENEFS.length){ wrap.innerHTML = '<p class="empty">Carregando as carteirinhas…</p>'; return; }
+  const ordem = BENEFS.slice().sort((a, b) => (a.id === BENEF_ID ? -1 : 0) - (b.id === BENEF_ID ? -1 : 0));
+  ordem.forEach(b => {
+    const el = document.createElement('button');
+    el.className = 'mcart';
+    el.innerHTML = '<div class="shine"></div><div class="topo"><img src="' + LOGO_SRC + '" alt="Viva+ Benefícios"><div class="tags">' +
+      (b.id === BENEF_ID && BENEFS.length > 1 ? '<span class="uso">EM USO</span>' : '') + '<span class="tipo">' + (b.titular ? 'TITULAR' : 'DEPENDENTE') + '</span></div></div>' +
+      '<div class="nm">' + esc(b.nome) + '</div><div class="pl">Viva+ Nacional Premium' + (b.parentesco ? ' · ' + esc(b.parentesco) : '') + '</div>' +
+      '<small>Carteirinha Hapvida +odonto</small>' + (b.hap ? '<div class="cod">' + esc(b.hap) + '</div>' : '<div class="pend">Em emissão</div>') +
+      '<div class="ver">Abrir carteirinha ›</div>';
+    el.onclick = () => verCarteirinha(b.id);
+    wrap.appendChild(el);
+  });
+}
+function verCarteirinha(id){
+  const b = BENEFS.find(x => x.id === id); if(!b) return;
+  CART_ATUAL = b;
+  document.querySelector('#carteirinha .cart-tag').textContent = b.titular ? 'TITULAR' : 'DEPENDENTE';
+  document.getElementById('cartNome').textContent = b.nome;
+  document.getElementById('cartPlano').textContent = b.titular ? b.plano : 'Viva+ Nacional Premium · Dependente' + (b.parentesco ? ' (' + b.parentesco + ')' : '');
+  document.getElementById('cartMat').textContent = b.numero || '—';
+  document.getElementById('cartCpf').textContent = b.cpf || '—';
+  document.getElementById('cartDesde').textContent = b.desde || '—';
+  document.getElementById('cartNum').textContent = b.numero || '';
+  const hap = document.getElementById('cartHap');
+  hap.textContent = b.hap || 'Em emissão'; hap.classList.toggle('pend', !b.hap);
+  document.getElementById('cartCopiar').classList.toggle('hide', !b.hap);
+  document.getElementById('cartCopiar').textContent = 'Copiar';
+  abrirCarteirinhaOverlay();
+}
+function copiarCodigo(){
+  const b = CART_ATUAL; if(!b || !b.hap) return;
+  const btn = document.getElementById('cartCopiar');
+  const ok = () => { btn.textContent = 'Copiado!'; setTimeout(() => btn.textContent = 'Copiar', 2000); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b.hap).then(ok, () => {});
+}
 
 let categoriaAtiva = "Todos";
 let linkPendente = null;
@@ -538,6 +979,7 @@ function preencher(d){
       document.getElementById('planNome').textContent = 'Plano cancelado';
       document.getElementById('planInfo').textContent = d.cancelamento.estado === 'desistiu' ? 'Desistência em ' + String(d.cancelamento.pedido).split(' ')[0] : 'Encerrado em ' + d.cancelamento.fim;
     }
+    montarBeneficiarios(null);
     return;
   }
   document.getElementById('planNome').textContent = 'Viva+ Nacional Premium';
@@ -549,12 +991,13 @@ function preencher(d){
   document.getElementById('cartCpf').textContent = k.cpf.replace(/\*/g, '•');
   document.getElementById('cartDesde').textContent = k.desde;
   document.getElementById('cartNum').textContent = k.numero;
+  montarBeneficiarios(d);
 }
 function carregarDados(){
   const s = sessaoApp(); if(!s) return Promise.resolve(false);
   return api({ api: 'painel', token: s.token }).then(r => {
     if(!r.ok){ guardarSessao(null); if(r.sessao === false) mostrarLogin('Sua sessão expirou. Entre de novo.'); return false; }
-    preencher(r); return true;
+    preencher(r); pedirEscolhaSePrecisar(); return true;
   });
 }
 function entrar(){
@@ -574,7 +1017,7 @@ function entrar(){
 }
 function sair(){
   const s = sessaoApp(); if(s) api({ api: 'sair', token: s.token });
-  guardarSessao(null); mostrarLogin('');
+  guardarSessao(null); escolhaFeita = false; try { localStorage.removeItem('vivaAppBenef'); } catch(e){} montarBeneficiarios(null); mostrarLogin('');
 }
 // primeiro acesso / redefinir senha
 let modoSenha = 'redefinir', passoSenha = 1, cpfSenha = '';
@@ -675,12 +1118,14 @@ function alertaLogin(t){ const m = document.getElementById('loginMsg'); m.style.
 // já logado neste aparelho? abre direto
 if(sessaoApp()){ mostrarApp(); carregarDados(); } else animarLogin();
 function irTab(tab){
-  ['inicio','clube','perfil','saude'].forEach(t=>{
+  ['inicio','guia','carteiras','clube','perfil','saude'].forEach(t=>{
     const el = document.getElementById('tab-'+t);
     if(el) el.classList.add('hide');
   });
   document.getElementById('tab-'+tab).classList.remove('hide');
-  ['inicio','clube','perfil'].forEach(t=>{
+  if(tab==='guia') renderGuia();
+  if(tab==='carteiras') renderCarteiras();
+  ['inicio','guia','carteiras','clube','perfil'].forEach(t=>{
     const b = document.getElementById('nav-'+t);
     if(b) b.classList.toggle('on', t===tab);
   });
@@ -688,8 +1133,9 @@ function irTab(tab){
   document.getElementById('subhead').classList.add('hide');
   document.querySelector('.screen').scrollTop = 0;
 }
-function abrirSaude(){
-  ['inicio','clube','perfil'].forEach(t=>document.getElementById('tab-'+t).classList.add('hide'));
+function abrirSaude(){ abrirServico('tele'); }
+function mostrarSubtela(){
+  ['inicio','guia','carteiras','clube','perfil'].forEach(t=>document.getElementById('tab-'+t).classList.add('hide'));
   document.getElementById('tab-saude').classList.remove('hide');
   document.getElementById('greet').classList.add('hide');
   document.getElementById('subhead').classList.remove('hide');
@@ -752,7 +1198,7 @@ function confirmarSaida(){ if(linkPendente) window.open(linkPendente,'_blank','n
 function renderHome(){
   const wrap = document.getElementById('homeList');
   wrap.innerHTML = '';
-  HOME.forEach(item=>{
+  HOME.filter(item => item.acao !== 'servico' || temDireito(item.servico)).forEach(item=>{
     const b = document.createElement('button');
     b.className = 'card';
     b.innerHTML = '<div class="ico" style="background:rgba(11,99,206,.08)">'+item.icon+'</div>'+
@@ -760,6 +1206,7 @@ function renderHome(){
       '<span class="chev">›</span>';
     b.onclick = ()=>{
       if(item.acao==='saude') abrirSaude();
+      else if(item.acao==='servico') abrirServico(item.servico);
       else if(item.acao==='tab') irTab(item.tab);
       else if(item.acao==='categoria'){ categoriaAtiva=item.categoria; irTab('clube'); renderChips(); renderClube(); }
       else pedirSaida(item.link,item.nome);
@@ -767,19 +1214,7 @@ function renderHome(){
     wrap.appendChild(b);
   });
 }
-function renderSaude(){
-  const wrap = document.getElementById('saudeList');
-  wrap.innerHTML = '';
-  SAUDE.forEach(item=>{
-    const b = document.createElement('button');
-    b.className = 'card';
-    b.innerHTML = '<div class="ico" style="background:rgba(108,191,58,.08)">'+item.icon+'</div>'+
-      '<div class="txt"><b>'+item.nome+'</b><span>'+item.desc+'</span></div>'+
-      '<span class="chev">›</span>';
-    b.onclick = ()=>pedirSaida(item.link,item.nome);
-    wrap.appendChild(b);
-  });
-}
+function renderSaude(){ /* a subtela agora é montada por abrirServico() */ }
 function cardParceiro(p){
   const b = document.createElement('button');
   b.className = 'partner';
@@ -856,6 +1291,9 @@ document.querySelectorAll('[data-logo]').forEach(el => el.src = LOGO_SRC);
 
 function abrirCarteirinha(){
   if(CANC && (CANC.estado === 'desistiu' || CANC.estado === 'cancelado')) return abrirCancelar();   // plano cancelado: mostra a situação
+  irTab('carteiras');
+}
+function abrirCarteirinhaOverlay(){
   const bars = document.getElementById('cartBars');
   if(!bars.children.length){
     for(let i=0;i<44;i++){
