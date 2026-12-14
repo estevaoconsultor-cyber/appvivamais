@@ -1151,6 +1151,10 @@ function confirmarCancelar(){
 function alertaLogin(t){ const m = document.getElementById('loginMsg'); m.style.color = '#5FE0A0'; m.textContent = t; setTimeout(() => { m.style.color = ''; }, 6000); }
 // já logado neste aparelho? abre direto
 if(sessaoApp()){ mostrarApp(); carregarDados(); } else animarLogin();
+// Evita o Safari "voltar" para uma versão antiga congelada da página ao reabrir a aba
+// (cache de navegação do navegador). Forçando recarregar do servidor nesse caso,
+// o app sempre mostra a versão mais recente publicada.
+window.addEventListener('pageshow', function(e){ if (e.persisted) { window.location.reload(); } });
 function irTab(tab){
   ['inicio','guia','carteiras','clube','perfil','saude'].forEach(t=>{
     const el = document.getElementById('tab-'+t);
