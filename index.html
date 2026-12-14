@@ -1025,7 +1025,12 @@ function preencher(d){
 function carregarDados(){
   const s = sessaoApp(); if(!s) return Promise.resolve(false);
   return api({ api: 'painel', token: s.token }).then(r => {
-    if(!r.ok){ guardarSessao(null); if(r.sessao === false) mostrarLogin('Sua sessão expirou. Entre de novo.'); return false; }
+    if(!r.ok){
+      // só apaga o login salvo quando o servidor confirma que a sessão expirou de fato;
+      // uma falha de conexão/instabilidade não pode derrubar quem já estava logado.
+      if(r.sessao === false){ guardarSessao(null); mostrarLogin('Sua sessão expirou. Entre de novo.'); }
+      return false;
+    }
     preencher(r); pedirEscolhaSePrecisar(); return true;
   });
 }
