@@ -957,10 +957,12 @@ let linkPendente = null;
 /* ---------- navegação ---------- */
 /* ---------- acesso (mesmo login do site: Acesso Cliente, CPF + senha) ---------- */
 const API_ACESSO = 'https://script.google.com/macros/s/AKfycbyi9OkzuqHJ5NsLBtOaC8-NTS1B18OLM2O9ND3SWrlQPILJpYQ2jAQ2MBlKvG2q4Q3l/exec';
-// Identificador da versão publicada deste app. Atualizar sempre que uma nova versão for publicada
-// (o checarAtualizacao() abaixo compara este valor com o version.json do servidor, que é sempre
-// buscado fresco da rede, nunca do cache do navegador).
-const VIVA_APP_BUILD = '2026121402';
+// Identificador legado (não precisa mais ser atualizado à mão): serve só para fazer qualquer
+// aparelho que ainda esteja com uma versão bem antiga do app (de antes desta correção) recarregar
+// mais uma vez sozinho. A partir de agora o checarAtualizacao() abaixo não depende mais de nenhum
+// número fixo no código — ele compara automaticamente o próprio arquivo do app com o que está no
+// servidor, então essa checagem nunca mais para de funcionar por alguém esquecer de atualizar um valor.
+const VIVA_APP_BUILD = '2026121403';
 function api(dados){
   return fetch(API_ACESSO, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dados) })
     .then(r => r.json()).catch(() => ({ ok: false, erro: 'Sem conexão no momento. Tente novamente.' }));
@@ -1158,31 +1160,42 @@ if(sessaoApp()){ mostrarApp(); carregarDados(); } else animarLogin();
 // ---------- Garante que o app NUNCA fique preso numa versão antiga ----------
 // Mesmo com cabeçalhos de "não cachear", o navegador (principalmente um app
 // instalado na tela de início de um iPhone/Android) às vezes guarda uma cópia
-// antiga da página. Para resolver isso de forma definitiva, toda vez que o
-// app é aberto (ou volta a ficar visível) ele busca o arquivo version.json
-// direto da rede (sempre sem cache) e compara com a versão que já está na
-// tela. Se for diferente, recarrega a página do zero, direto do servidor,
-// com um parâmetro que impede qualquer cache de servir uma cópia antiga.
-// Assim, quando uma atualização é publicada, o próximo acesso de qualquer
-// beneficiário já mostra a versão nova automaticamente — a antiga não volta.
+// antiga da página. A versão anterior desta checagem comparava um número fixo
+// escrito à mão no código (VIVA_APP_BUILD) com outro número fixo num arquivo
+// version.json — e se alguém esquecesse de atualizar os dois juntos numa
+// próxima publicação (fácil de acontecer, já ocorreu), a checagem passava a
+// achar que não havia nada novo e o problema "voltava". Para resolver isso de
+// vez, a checagem agora NÃO depende de nenhum número escrito à mão: ela busca
+// o próprio index.html direto da rede (sempre sem cache) e usa a assinatura
+// que o servidor já gera sozinho para esse arquivo (ETag / data de
+// modificação) para saber se é diferente do que está na tela. Como isso é
+// automático, não tem mais como alguém esquecer de "avisar" o app que mudou
+// algo — toda publicação nova já é detectada.
 function checarAtualizacao(){
-  // Monta a URL do version.json a partir da própria pasta do app (não um caminho
-  // relativo simples): quando o app está em "/app" (sem barra no final, como no
-  // link oficial vivamaisbeneficios.app.br/app), um fetch relativo ingênuo
+  // Monta a URL a partir da própria pasta do app (não um caminho relativo
+  // simples): quando o app está em "/app" (sem barra no final, como no link
+  // oficial vivamaisbeneficios.app.br/app), um fetch relativo ingênuo
   // resolveria para fora da área reescrita pelo Vercel e nunca encontraria o
-  // arquivo. Isso garante que funciona tanto nesse link quanto direto no domínio
-  // do deploy (appvivamais-three.vercel.app).
+  // arquivo. Isso garante que funciona tanto nesse link quanto direto no
+  // domínio do deploy (appvivamais-three.vercel.app).
   var pasta = window.location.pathname;
   if(!pasta.endsWith('/')) pasta += '/';
-  fetch(pasta + 'version.json?_=' + Date.now(), { cache: 'no-store' })
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(dados){
-      if(!dados || !dados.build || dados.build === VIVA_APP_BUILD) return;
-      var chave = 'vivaRecarregouPara_' + dados.build;
+  fetch(pasta + 'index.html?_=' + Date.now(), { cache: 'no-store' })
+    .then(function(r){
+      var assinatura = r.headers.get('etag') || r.headers.get('last-modified') || r.headers.get('content-length');
+      if(assinatura) return assinatura;
+      return r.text().then(function(t){ return 'tam' + t.length; }); // reserva, se o servidor não mandar nenhum cabeçalho
+    })
+    .then(function(assinatura){
+      var anterior = null;
+      try { anterior = localStorage.getItem('vivaAppAssinatura'); } catch(e){}
+      if(!anterior){ try { localStorage.setItem('vivaAppAssinatura', assinatura); } catch(e){} return; } // 1ª vez: só memoriza, não recarrega
+      if(assinatura === anterior) return; // igual ao servidor: já está atualizado
+      var chave = 'vivaRecarregouPara_' + assinatura;
       if(sessionStorage.getItem(chave)) return; // evita loop de recarregamento
       sessionStorage.setItem(chave, '1');
-      var urlSemCache = window.location.pathname + '?_v=' + dados.build;
-      window.location.replace(urlSemCache);
+      try { localStorage.setItem('vivaAppAssinatura', assinatura); } catch(e){}
+      window.location.replace(window.location.pathname + '?_v=' + Date.now());
     })
     .catch(function(){ /* sem conexão agora: tenta de novo na próxima vez que o app abrir */ });
 }
