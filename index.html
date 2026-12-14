@@ -657,7 +657,7 @@ const SERVICOS = {
       {nome:'Ativar desconto em medicamentos', desc:'Portal Mais Sorrisos', icon:ico.pill, url:LINKS.maisSorrisos}
     ],
     passos:[
-      '<b>Entre no Portal Mais Sorrisos</strong> com a mesma conta da telemedicina (se ainda não tem, crie com nome, CPF, e-mail e senha).',
+      '<b>Entre no Portal Mais Sorrisos</b> com a mesma conta da telemedicina (se ainda não tem, crie com nome, CPF, e-mail e senha).',
       '<b>Consultas, exames e vacinas:</b> escolha "Consultas e exames" para ver a rede parceira e os valores com desconto.',
       '<b>Medicamentos:</b> escolha "Desconto em medicamentos" e ative o benefício antes do primeiro uso.',
       '<b>Na farmácia,</b> mostre a carteirinha digital ou um documento com foto e o CPF e peça ao balconista para usar o autorizador ePharma.'
@@ -762,7 +762,11 @@ function montarBeneficiarios(d){
                   tele:x.tele !== false, odonto:x.odonto !== false && !(d.plano && d.plano.odonto === false) }));
   }
   let salvo = null; try { salvo = localStorage.getItem('vivaAppBenef'); } catch(e){}
-  BENEF_ID = BENEFS.some(b => b.id === salvo) ? salvo : (BENEFS[0] ? BENEFS[0].id : null);
+  const jaEscolheu = BENEFS.some(b => b.id === salvo);
+  BENEF_ID = jaEscolheu ? salvo : (BENEFS[0] ? BENEFS[0].id : null);
+  // só pergunta "quem vai usar" sozinho na primeira vez; já tendo uma escolha salva, abre direto nela
+  // (o beneficiário pode trocar quando quiser pelo botão "Trocar" no topo) — assim a tela de entrada não muda sozinha.
+  escolhaFeita = jaEscolheu;
   aplicarBeneficiario();
 }
 function benefAtual(){ return BENEFS.find(b => b.id === BENEF_ID) || BENEFS[0] || null; }
@@ -785,6 +789,9 @@ function aplicarBeneficiario(){
   renderHome();
   if(!document.getElementById('tab-carteiras').classList.contains('hide')) renderCarteiras();
   if(!document.getElementById('tab-guia').classList.contains('hide')) renderGuia();
+  // o cabeçalho (logo, nome, pílula do beneficiário) fica dentro da própria área que rola;
+  // sem isso, ao atualizar os dados com a tela já rolada, ela "voltava" mostrando o meio da lista, sem o topo.
+  document.querySelector('.screen').scrollTop = 0;
 }
 function pedirEscolhaSePrecisar(){ if(BENEFS.length > 1 && !escolhaFeita) abrirEscolha(); }
 function abrirEscolha(){
@@ -961,7 +968,7 @@ function animarApp(){
 }
 function mostrarApp(suave){
   const login = document.getElementById('login'), app = document.getElementById('app');
-  const abrir = () => { login.classList.add('hide'); login.classList.remove('saindo'); app.classList.remove('hide'); app.classList.add('chegando'); animarApp(); setTimeout(() => app.classList.remove('chegando'), 500); };
+  const abrir = () => { login.classList.add('hide'); login.classList.remove('saindo'); app.classList.remove('hide'); app.classList.add('chegando'); document.querySelector('.screen').scrollTop = 0; animarApp(); setTimeout(() => app.classList.remove('chegando'), 500); };
   if(suave && !login.classList.contains('hide')){ login.classList.add('saindo'); setTimeout(abrir, 380); }
   else abrir();
 }
