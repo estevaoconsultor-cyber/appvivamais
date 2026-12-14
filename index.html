@@ -164,6 +164,10 @@
   textarea.mfield{resize:none;min-height:72px;line-height:1.4}
   .mlink{display:block;text-align:center;padding:11px;border-radius:12px;background:var(--blue);color:#fff;font-size:14px;font-weight:500;text-decoration:none;margin:0 0 12px}
   .row-canc{color:#B91C1C}
+  .info-l{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #F1F5F9;font-size:13px}
+  .info-l span:first-child{color:var(--muted)}
+  .info-l span:last-child{color:var(--ink);font-weight:500;text-align:right;word-break:break-word}
+  #infoCorpo{margin-bottom:12px}#infoCorpo:empty{display:none}
 
   /* ---------- Tela cheia no celular: sem moldura e sem a página "andar" ---------- */
   html,body{overscroll-behavior:none}
@@ -281,10 +285,10 @@
           <b id="planNome">Viva+ Empresarial</b>
           <span id="planInfo">Matrícula 00482 · Empresa Exemplo Ltda</span>
         </div>
-        <button class="row">Meus dados <span class="chev">›</span></button>
+        <button class="row" onclick="abrirMeusDados()">Meus dados <span class="chev">›</span></button>
         <button class="row" onclick="abrirCarteirinha()">Carteirinha digital <span class="chev">›</span></button>
-        <button class="row">Histórico de consultas <span class="chev">›</span></button>
-        <button class="row">Central de ajuda <span class="chev">›</span></button>
+        <button class="row" onclick="abrirHistorico()">Histórico de consultas <span class="chev">›</span></button>
+        <button class="row" onclick="abrirAjuda()">Central de ajuda <span class="chev">›</span></button>
         <button class="row row-canc hide" id="rowCancelar" onclick="abrirCancelar()"><span id="rowCancelarTxt">Cancelar plano</span> <span class="chev">›</span></button>
         <button class="btn-out" onclick="sair()">Sair</button>
       </div>
@@ -394,6 +398,19 @@
       <div class="btns">
         <button class="btn-cancel" id="cancelVoltar" onclick="fecharCancelar()">Voltar</button>
         <button class="btn-ok red" id="cancelBtn" onclick="confirmarCancelar()">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL INFORMAÇÕES (Meus dados, Histórico de consultas, Central de ajuda) -->
+  <div class="modal hide" id="infoBox" onclick="if(event.target===this)fecharInfo()">
+    <div class="box">
+      <h4 id="infoTitulo"></h4>
+      <div id="infoCorpo"></div>
+      <p id="infoNota"></p>
+      <div class="btns">
+        <button class="btn-cancel" onclick="fecharInfo()">Fechar</button>
+        <button class="btn-ok hide" id="infoAcao"></button>
       </div>
     </div>
   </div>
@@ -509,7 +526,9 @@ function mostrarLogin(msg){
   document.getElementById('app').classList.add('hide'); document.getElementById('login').classList.remove('hide');
   document.getElementById('loginMsg').textContent = msg || ''; irTab('inicio'); animarLogin();
 }
+let DADOS_APP = null;   // última resposta do painel (Perfil: Meus dados e Central de ajuda)
 function preencher(d){
+  DADOS_APP = d;
   const k = d.carteirinha, dd = d.dados || {}, primeiro = nomeBonito(String(d.nome || '').split(' ')[0]);
   document.querySelector('#greet strong').textContent = primeiro;
   prepararCancelamento(d.cancelamento);
@@ -622,8 +641,8 @@ function abrirCancelar(){
     pode_cancelar: ['Cancelar plano', 'Sem multa, com aviso de 30 dias, como prevê o contrato: os benefícios continuam até ' + CANC.fim + '. Mensalidades com vencimento até essa data continuam valendo; depois dela não há novas cobranças.'],
     desistiu: ['Plano cancelado (desistência)', 'Pedido feito em ' + CANC.pedido + '. Não haverá novas cobranças.' + (CANC.reembolso ? ' Reembolso: ' + CANC.reembolso + '.' : '')],
     cancelamento_agendado: ['Cancelamento agendado', 'Pedido feito em ' + CANC.pedido + '. Os benefícios continuam ativos até ' + CANC.fim + '; depois disso não haverá novas cobranças.'],
-    cancelado: ['Plano cancelado', 'Os benefícios foram encerrados em ' + CANC.fim + '. Quer voltar? Fale com a Viva+ pelo WhatsApp (11) 92592-3668.']
-  }[e] || ['Pedido em processamento', 'Recebemos o seu pedido e ele está sendo processado. Dúvidas: WhatsApp (11) 92592-3668.'];
+    cancelado: ['Plano cancelado', 'Os benefícios foram encerrados em ' + CANC.fim + '. Quer voltar? Fale com a Viva+ pelo WhatsApp (85) 98659-7634.']
+  }[e] || ['Pedido em processamento', 'Recebemos o seu pedido e ele está sendo processado. Dúvidas: WhatsApp (85) 98659-7634.'];
   document.getElementById('cancelTitulo').textContent = t[0];
   document.getElementById('cancelTxt').textContent = t[1]; document.getElementById('cancelTxt').classList.remove('hide');
   document.getElementById('cancelForm').classList.toggle('hide', !pode);
@@ -685,6 +704,48 @@ function pedirSaida(link,nome){
   document.getElementById('modal').classList.remove('hide');
 }
 function fecharModal(){ document.getElementById('modal').classList.add('hide'); linkPendente=null; }
+
+/* ---------- Perfil: Meus dados, Histórico de consultas e Central de ajuda ---------- */
+const SAC_APP = { whatsapp: '5585986597634', texto: '(85) 98659-7634', email: 'contato@vitalegestao.com.br' };   // SAC: número de Fortaleza
+let infoAcao = null;
+function abrirInfo(titulo, linhas, nota, acao){
+  document.getElementById('infoTitulo').textContent = titulo;
+  const corpo = document.getElementById('infoCorpo'); corpo.textContent = '';
+  linhas.forEach(l => {
+    const d = document.createElement('div'); d.className = 'info-l';
+    const a = document.createElement('span'); a.textContent = l[0];
+    const b = document.createElement('span'); b.textContent = l[1];
+    d.appendChild(a); d.appendChild(b); corpo.appendChild(d);
+  });
+  document.getElementById('infoNota').textContent = nota || '';
+  const btn = document.getElementById('infoAcao');
+  infoAcao = acao ? acao.fn : null;
+  btn.textContent = acao ? acao.txt : ''; btn.classList.toggle('hide', !acao);
+  btn.onclick = () => { const f = infoAcao; fecharInfo(); if(f) f(); };
+  document.getElementById('infoBox').classList.remove('hide');
+}
+function fecharInfo(){ document.getElementById('infoBox').classList.add('hide'); infoAcao = null; }
+function abrirMeusDados(){
+  const dd = (DADOS_APP && DADOS_APP.dados) || {};
+  const linhas = [['Nome', nomeBonito(dd.nome)], ['CPF', String(dd.cpf || '').replace(/\*/g, '•')], ['Nascimento', dd.nascimento], ['E-mail', dd.email],
+                  ['Celular', dd.celular], ['Cidade / UF', dd.cidade], ['Empresa', dd.contratante], ['Protocolo', dd.protocolo]].filter(x => x[1]);
+  abrirInfo('Meus dados', linhas, linhas.length ? 'Para alterar algum dado, fale com o SAC.' : 'Ainda não encontramos o seu cadastro. Fale com o SAC pelo WhatsApp ' + SAC_APP.texto + '.',
+            { txt: 'Falar com o SAC', fn: chamarSac });
+}
+function abrirHistorico(){
+  abrirInfo('Histórico de consultas', [], 'As consultas são feitas na plataforma de telemedicina, e é lá que ficam o histórico, as receitas e os atestados. Abra a telemedicina para ver as suas consultas.',
+            { txt: 'Abrir telemedicina', fn: abrirSaude });
+}
+function abrirAjuda(){
+  abrirInfo('Central de ajuda', [['SAC (WhatsApp)', SAC_APP.texto], ['E-mail', SAC_APP.email], ['Emergência', 'SAMU 192']],
+            'Fale com o SAC para tirar dúvidas sobre o plano, a carteirinha e os pagamentos ou para alterar os seus dados.',
+            { txt: 'Chamar no WhatsApp', fn: chamarSac });
+}
+function chamarSac(){
+  const wa = soNum((DADOS_APP && DADOS_APP.sacWhatsapp) || SAC_APP.whatsapp) || SAC_APP.whatsapp;
+  const prot = DADOS_APP && DADOS_APP.dados ? DADOS_APP.dados.protocolo : '';
+  pedirSaida('https://wa.me/' + wa + '?text=' + encodeURIComponent('Olá! Sou cliente Viva+' + (prot ? ' (protocolo ' + prot + ')' : '') + ' e preciso de ajuda.'), 'O WhatsApp do SAC');
+}
 function confirmarSaida(){ if(linkPendente) window.open(linkPendente,'_blank','noopener'); fecharModal(); }
 
 /* ---------- render ---------- */
