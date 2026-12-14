@@ -715,14 +715,16 @@ const SERVICOS = {
   }
 };
 
+/* Acesso rápido do Início: usa os mesmos botões (ícone, nome e "quem tem direito") da aba Guia,
+   lendo direto de SERVICOS — uma fonte só de dados, sem duplicar nome/ícone/direito em dois lugares. */
 const HOME = [
-  {nome:"Telemedicina 24h",desc:"Médico por vídeo, psicólogo e nutricionista",icon:ico.saude,acao:"servico",servico:"tele"},
-  {nome:"Odontologia",desc:"Dentista sem carência na rede Hapvida +odonto",icon:ico.tooth,acao:"servico",servico:"odonto"},
-  {nome:"Descontos em saúde",desc:"Consultas, exames, vacinas e remédios",icon:ico.tag,acao:"servico",servico:"descontos"},
-  {nome:"Programa Kids",desc:"Aulas ao vivo para crianças de 3 a 12 anos",icon:ico.smile,acao:"servico",servico:"kids"},
-  {nome:"TotalPass · Bem-estar",desc:"Treino, nutrição, terapia e meditação",icon:ico.run,acao:"servico",servico:"totalpass"},
+  {acao:"servico",servico:"tele"},
+  {acao:"servico",servico:"odonto"},
+  {acao:"servico",servico:"descontos"},
+  {acao:"servico",servico:"kids"},
+  {acao:"servico",servico:"totalpass"},
   {nome:"Clube de Vantagens",desc:"Descontos em parceiros todo dia",icon:ico.gift,acao:"tab",tab:"clube"},
-  {nome:"Assistência Funeral",desc:"Até R$ 5.000 para o titular",icon:ico.shield,acao:"servico",servico:"funeral"},
+  {acao:"servico",servico:"funeral"},
   {nome:"Como usar o meu plano",desc:"Resumo e passo a passo de cada serviço",icon:ico.book,acao:"tab",tab:"guia"}
 ];
 
@@ -1201,16 +1203,22 @@ function renderHome(){
   HOME.filter(item => item.acao !== 'servico' || temDireito(item.servico)).forEach(item=>{
     const b = document.createElement('button');
     b.className = 'card';
-    b.innerHTML = '<div class="ico" style="background:rgba(11,99,206,.08)">'+item.icon+'</div>'+
-      '<div class="txt"><b>'+item.nome+'</b><span>'+item.desc+'</span></div>'+
-      '<span class="chev">›</span>';
-    b.onclick = ()=>{
-      if(item.acao==='saude') abrirSaude();
-      else if(item.acao==='servico') abrirServico(item.servico);
-      else if(item.acao==='tab') irTab(item.tab);
-      else if(item.acao==='categoria'){ categoriaAtiva=item.categoria; irTab('clube'); renderChips(); renderClube(); }
-      else pedirSaida(item.link,item.nome);
-    };
+    if(item.acao === 'servico'){
+      // mesmo botão da aba Guia: ícone, nome e quem tem direito (titular e dependentes, ou só titular)
+      const s = SERVICOS[item.servico];
+      b.innerHTML = '<div class="ico" style="background:rgba(11,99,206,.08)">'+s.icon+'</div>'+
+        '<div class="txt"><b>'+esc(s.nome)+'</b><span>'+(s.direito==='titular' ? 'Só o titular' : 'Titular e dependentes')+'</span></div>'+
+        '<span class="chev">›</span>';
+      b.onclick = ()=> abrirServico(item.servico);
+    } else {
+      b.innerHTML = '<div class="ico" style="background:rgba(11,99,206,.08)">'+item.icon+'</div>'+
+        '<div class="txt"><b>'+esc(item.nome)+'</b><span>'+esc(item.desc)+'</span></div>'+
+        '<span class="chev">›</span>';
+      if(item.acao==='saude') b.onclick = ()=> abrirSaude();
+      else if(item.acao==='tab') b.onclick = ()=> irTab(item.tab);
+      else if(item.acao==='categoria') b.onclick = ()=>{ categoriaAtiva=item.categoria; irTab('clube'); renderChips(); renderClube(); };
+      else b.onclick = ()=> pedirSaida(item.link,item.nome);
+    }
     wrap.appendChild(b);
   });
 }
