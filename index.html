@@ -65,7 +65,7 @@
   .copyright{font-size:11px;color:rgba(255,255,255,.35);margin:18px 0 20px;text-align:center}
 
   /* ---------- APP ---------- */
-  .header{position:relative;padding:36px 20px 22px;background:var(--navy);overflow:hidden}
+  .header{position:relative;padding:max(36px,calc(env(safe-area-inset-top) + 14px)) 20px 22px;background:var(--navy);overflow:hidden}
   .header .glow{position:absolute;width:170px;height:170px;border-radius:50%;filter:blur(45px)}
   .header .glow1{top:-70px;right:-50px;background:var(--blue);opacity:.55}
   .header .glow2{bottom:-80px;left:-50px;background:var(--teal);opacity:.28}
@@ -269,12 +269,18 @@
   @keyframes vmZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
   @keyframes vmSai{to{opacity:0;transform:scale(.97)}}
   @keyframes vmFade{from{opacity:0}to{opacity:1}}
+  @keyframes vmTab{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   .anima{animation:vmEntra .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
   #login .hero img{animation:vmZoom 1.8s cubic-bezier(.2,.7,.2,1) both}
   #login.saindo{animation:vmSai .38s ease forwards;pointer-events:none}
   #app.chegando{animation:vmFade .45s ease both}
+  .body.tab-entra{animation:vmTab .32s cubic-bezier(.2,.7,.2,1) both}
+  .nav button{transition:color .2s ease}
+  .nav button svg{transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+  .nav button.on svg{transform:translateY(-2px)}
   @media (prefers-reduced-motion:reduce){
-    .anima,#login .hero img,#login.saindo,#app.chegando{animation:none !important}
+    .anima,#login .hero img,#login.saindo,#app.chegando,.body.tab-entra{animation:none !important}
+    .nav button svg{transition:none}
   }
 </style>
 </head>
@@ -1145,7 +1151,8 @@ function irTab(tab){
     const el = document.getElementById('tab-'+t);
     if(el) el.classList.add('hide');
   });
-  document.getElementById('tab-'+tab).classList.remove('hide');
+  const alvo = document.getElementById('tab-'+tab);
+  alvo.classList.remove('hide');
   if(tab==='guia') renderGuia();
   if(tab==='carteiras') renderCarteiras();
   ['inicio','guia','carteiras','clube','perfil'].forEach(t=>{
@@ -1155,14 +1162,17 @@ function irTab(tab){
   document.getElementById('greet').classList.toggle('hide', tab!=='inicio');
   document.getElementById('subhead').classList.add('hide');
   document.querySelector('.screen').scrollTop = 0;
+  alvo.classList.remove('tab-entra'); void alvo.offsetWidth; alvo.classList.add('tab-entra');
 }
 function abrirSaude(){ abrirServico('tele'); }
 function mostrarSubtela(){
   ['inicio','guia','carteiras','clube','perfil'].forEach(t=>document.getElementById('tab-'+t).classList.add('hide'));
-  document.getElementById('tab-saude').classList.remove('hide');
+  const alvo = document.getElementById('tab-saude');
+  alvo.classList.remove('hide');
   document.getElementById('greet').classList.add('hide');
   document.getElementById('subhead').classList.remove('hide');
   document.querySelector('.screen').scrollTop = 0;
+  alvo.classList.remove('tab-entra'); void alvo.offsetWidth; alvo.classList.add('tab-entra');
 }
 function voltarHome(){ irTab('inicio'); }
 
