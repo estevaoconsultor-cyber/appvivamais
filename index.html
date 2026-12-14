@@ -957,6 +957,10 @@ let linkPendente = null;
 /* ---------- navegação ---------- */
 /* ---------- acesso (mesmo login do site: Acesso Cliente, CPF + senha) ---------- */
 const API_ACESSO = 'https://script.google.com/macros/s/AKfycbyi9OkzuqHJ5NsLBtOaC8-NTS1B18OLM2O9ND3SWrlQPILJpYQ2jAQ2MBlKvG2q4Q3l/exec';
+// Identificador da versão publicada deste app. Atualizar sempre que uma nova versão for publicada
+// (o checarAtualizacao() abaixo compara este valor com o version.json do servidor, que é sempre
+// buscado fresco da rede, nunca do cache do navegador).
+const VIVA_APP_BUILD = '2026121401';
 function api(dados){
   return fetch(API_ACESSO, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dados) })
     .then(r => r.json()).catch(() => ({ ok: false, erro: 'Sem conexão no momento. Tente novamente.' }));
@@ -1151,10 +1155,40 @@ function confirmarCancelar(){
 function alertaLogin(t){ const m = document.getElementById('loginMsg'); m.style.color = '#5FE0A0'; m.textContent = t; setTimeout(() => { m.style.color = ''; }, 6000); }
 // já logado neste aparelho? abre direto
 if(sessaoApp()){ mostrarApp(); carregarDados(); } else animarLogin();
-// Evita o Safari "voltar" para uma versão antiga congelada da página ao reabrir a aba
-// (cache de navegação do navegador). Forçando recarregar do servidor nesse caso,
-// o app sempre mostra a versão mais recente publicada.
-window.addEventListener('pageshow', function(e){ if (e.persisted) { window.location.reload(); } });
+// ---------- Garante que o app NUNCA fique preso numa versão antiga ----------
+// Mesmo com cabeçalhos de "não cachear", o navegador (principalmente um app
+// instalado na tela de início de um iPhone/Android) às vezes guarda uma cópia
+// antiga da página. Para resolver isso de forma definitiva, toda vez que o
+// app é aberto (ou volta a ficar visível) ele busca o arquivo version.json
+// direto da rede (sempre sem cache) e compara com a versão que já está na
+// tela. Se for diferente, recarrega a página do zero, direto do servidor,
+// com um parâmetro que impede qualquer cache de servir uma cópia antiga.
+// Assim, quando uma atualização é publicada, o próximo acesso de qualquer
+// beneficiário já mostra a versão nova automaticamente — a antiga não volta.
+function checarAtualizacao(){
+  fetch('version.json?_=' + Date.now(), { cache: 'no-store' })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(dados){
+      if(!dados || !dados.build || dados.build === VIVA_APP_BUILD) return;
+      var chave = 'vivaRecarregouPara_' + dados.build;
+      if(sessionStorage.getItem(chave)) return; // evita loop de recarregamento
+      sessionStorage.setItem(chave, '1');
+      var urlSemCache = window.location.pathname + '?_v=' + dados.build;
+      window.location.replace(urlSemCache);
+    })
+    .catch(function(){ /* sem conexão agora: tenta de novo na próxima vez que o app abrir */ });
+}
+checarAtualizacao();
+window.addEventListener('pageshow', function(e){
+  // Evita o navegador "voltar" para uma versão antiga congelada da página
+  // (cache de navegação do navegador) ao reabrir a aba ou o app instalado.
+  if (e.persisted) { window.location.reload(); } else { checarAtualizacao(); }
+});
+document.addEventListener('visibilitychange', function(){
+  // Cobre o caso do app instalado na tela de início: quando a pessoa volta
+  // a abrir o app depois de um tempo em segundo plano, confere de novo.
+  if(document.visibilityState === 'visible') checarAtualizacao();
+});
 function irTab(tab){
   ['inicio','guia','carteiras','clube','perfil','saude'].forEach(t=>{
     const el = document.getElementById('tab-'+t);
