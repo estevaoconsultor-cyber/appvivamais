@@ -732,7 +732,7 @@ const SERVICOS = {
     nome:'Assistência Funeral', desc:'Até R$ 5.000 para o titular, em todo o Brasil', icon:ico.shield, direito:'titular', usa:'odonto',
     resumo:'Organização completa do funeral do titular (18 a 75 anos na contratação), com cobertura de até R$ 5.000 por evento, em todo o Brasil e sem a família precisar adiantar dinheiro: taxas e documentação, preparo do corpo, urna, sala de velório, sepultamento (sepultura por até 3 anos) ou cremação quando disponível, traslado dentro do Brasil, carro funerário até 250 km e ornamentação.',
     links:[
-      {nome:'Falar com a Viva+', desc:'WhatsApp (85) 98659-7634', icon:ico.chat, acao:() => chamarSac()},
+      {nome:'Falar com a Viva+', desc:'SAC no WhatsApp (11) 92771-7802', icon:ico.chat, acao:() => chamarSac()},
       {nome:'Central Hapvida · capitais', desc:'4002 2722', icon:ico.phone, tel:'40022722'},
       {nome:'Central Hapvida · demais cidades', desc:'0300 313 9094', icon:ico.phone, tel:'03003139094'}
     ],
@@ -760,7 +760,7 @@ const HOME = [
 ];
 
 const TELEFONES = [
-  {nome:'SAC Viva+ (WhatsApp)', desc:'Plano, carteirinha e pagamentos', num:'(85) 98659-7634', wa:true},
+  {nome:'SAC Viva+ (WhatsApp)', desc:'Plano, carteirinha e pagamentos', num:'(11) 92771-7802', wa:true},
   {nome:'SAC Odonto 24h', desc:'Hapvida +odonto, todos os dias', num:'0800 275 9092', tel:'08002759092'},
   {nome:'SAC Telemedicina', desc:'Portal Mais Sorrisos', num:'0800 018 0032', tel:'08000180032'},
   {nome:'Central Hapvida', desc:'Capitais', num:'4002 2722', tel:'40022722'},
@@ -1159,8 +1159,8 @@ function abrirCancelar(){
     pode_cancelar: ['Cancelar plano', 'Sem multa, com aviso de 30 dias, como prevê o contrato: os benefícios continuam até ' + CANC.fim + '. Mensalidades com vencimento até essa data continuam valendo; depois dela não há novas cobranças.'],
     desistiu: ['Plano cancelado (desistência)', 'Pedido feito em ' + CANC.pedido + '. Não haverá novas cobranças.' + (CANC.reembolso ? ' Reembolso: ' + CANC.reembolso + '.' : '')],
     cancelamento_agendado: ['Cancelamento agendado', 'Pedido feito em ' + CANC.pedido + '. Os benefícios continuam ativos até ' + CANC.fim + '; depois disso não haverá novas cobranças.'],
-    cancelado: ['Plano cancelado', 'Os benefícios foram encerrados em ' + CANC.fim + '. Quer voltar? Fale com a Viva+ pelo WhatsApp (85) 98659-7634.']
-  }[e] || ['Pedido em processamento', 'Recebemos o seu pedido e ele está sendo processado. Dúvidas: WhatsApp (85) 98659-7634.'];
+    cancelado: ['Plano cancelado', 'Os benefícios foram encerrados em ' + CANC.fim + '. Quer voltar? Fale com a Viva+ pelo WhatsApp (11) 92771-7802.']
+  }[e] || ['Pedido em processamento', 'Recebemos o seu pedido e ele está sendo processado. Dúvidas: WhatsApp (11) 92771-7802.'];
   document.getElementById('cancelTitulo').textContent = t[0];
   document.getElementById('cancelTxt').textContent = t[1]; document.getElementById('cancelTxt').classList.remove('hide');
   document.getElementById('cancelForm').classList.toggle('hide', !pode);
@@ -1314,7 +1314,7 @@ function fecharModal(){
 }
 
 /* ---------- Perfil: Meus dados, Histórico de consultas e Central de ajuda ---------- */
-const SAC_APP = { whatsapp: '5585986597634', texto: '(85) 98659-7634', email: 'contato@vitalegestao.com.br' };   // SAC: número de Fortaleza
+const SAC_APP = { whatsapp: '5511927717802', texto: '(11) 92771-7802', email: 'contato@vitalegestao.com.br' };   // SAC: WhatsApp de SP (o de Fortaleza, DDD 85, é só vendas)
 let infoAcao = null;
 function abrirInfo(titulo, linhas, nota, acao){
   document.getElementById('infoTitulo').textContent = titulo;
